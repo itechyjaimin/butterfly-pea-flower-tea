@@ -1407,18 +1407,23 @@ button {
 }
 
 .footer-inner {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1.2fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
-  gap: 1.2rem;
+  gap: 1.6rem;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
 }
 
 .footer-logo-row {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  margin-bottom: 0.35rem;
 }
 
 .footer-logo-badge {
@@ -1429,6 +1434,7 @@ button {
   display: grid;
   place-items: center;
   padding: 4px;
+  flex-shrink: 0;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
 }
 
@@ -1441,18 +1447,22 @@ button {
 .footer-brand strong {
   display: block;
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.2rem;
+  line-height: 1.1;
   color: var(--white);
 }
 
-.footer-brand span {
+.footer-brand > span {
+  display: block;
   font-size: 0.84rem;
   color: rgba(230, 228, 242, 0.8);
 }
 
 .footer-links {
   display: flex;
-  gap: 1.3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
   font-size: 0.9rem;
   font-weight: 500;
 }
@@ -1466,6 +1476,8 @@ button {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
+  gap: 0.18rem;
+  text-align: right;
   font-size: 0.8rem;
   color: rgba(230, 228, 242, 0.72);
 }
@@ -1577,9 +1589,14 @@ button {
     margin-inline: auto;
   }
 
-  .footer-inner,
+  .footer-inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .footer-brand,
   .footer-legal {
-    flex-direction: column;
     align-items: center;
     text-align: center;
   }
