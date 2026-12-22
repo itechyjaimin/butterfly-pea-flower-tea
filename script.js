@@ -269,16 +269,30 @@
       .trim()
       .slice(0, maxLen);
 
+  const ENQUIRIES_KEY = "nbr_enquiries_v1";
   const whatsappForm = document.getElementById("whatsappForm");
   const senderName = document.getElementById("senderName");
+  const senderEmail = document.getElementById("senderEmail");
   const senderMessage = document.getElementById("senderMessage");
   const formFeedback = document.getElementById("formFeedback");
+
+  const saveEnquiry = (entry) => {
+    try {
+      const existing = JSON.parse(localStorage.getItem(ENQUIRIES_KEY) || "[]");
+      const list = Array.isArray(existing) ? existing : [];
+      list.unshift(entry);
+      localStorage.setItem(ENQUIRIES_KEY, JSON.stringify(list.slice(0, 200)));
+    } catch {
+      /* ignore storage errors */
+    }
+  };
 
   if (whatsappForm && senderName && senderMessage) {
     whatsappForm.addEventListener("submit", (event) => {
       event.preventDefault();
 
       const name = sanitizeInput(senderName.value, 80);
+      const email = senderEmail ? sanitizeInput(senderEmail.value, 120) : "";
       const message = sanitizeInput(senderMessage.value, 600);
 
       if (!name || !message) {
@@ -289,11 +303,28 @@
         return;
       }
 
-      const composedText = `Hi, I am ${name}. I would like to enquire about Butterfly Pea Flower Tea (100g).\n\n${message}`;
+      if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+        if (formFeedback) {
+          formFeedback.textContent = "Please enter a valid email address or leave it blank.";
+        }
+        senderEmail.focus();
+        return;
+      }
+
+      saveEnquiry({
+        id: `${Date.now()}`,
+        name,
+        email,
+        message,
+        createdAt: new Date().toISOString()
+      });
+
+      const emailLine = email ? `\nEmail: ${email}` : "";
+      const composedText = `Hi, I am ${name}.${emailLine}\nI would like to enquire about Butterfly Pea Flower Tea (100g).\n\n${message}`;
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(composedText)}`;
 
       if (formFeedback) {
-        formFeedback.textContent = "Opening WhatsApp with your pre-filled message…";
+        formFeedback.textContent = "Saved! Opening WhatsApp with your pre-filled message…";
       }
 
       window.open(waUrl, "_blank", "noopener,noreferrer");

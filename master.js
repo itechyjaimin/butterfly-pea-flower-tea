@@ -10,6 +10,7 @@
   const SESSION_KEY = "nbr_master_session_v1";
   const ATTEMPT_KEY = "nbr_master_attempts_v1";
   const CONFIG_KEY = "nbr_site_config_v1";
+  const ENQUIRIES_KEY = "nbr_enquiries_v1";
   const SESSION_TTL_MS = 30 * 60 * 1000;
   const MAX_ATTEMPTS = 5;
   const LOCKOUT_MS = 2 * 60 * 1000;
@@ -64,6 +65,11 @@
   const exportBtn = document.getElementById("exportBtn");
   const resetBtn = document.getElementById("resetBtn");
   const refreshPreviewBtn = document.getElementById("refreshPreviewBtn");
+  const enquiryList = document.getElementById("enquiryList");
+  const enquiryCountBadge = document.getElementById("enquiryCountBadge");
+  const refreshEnquiriesBtn = document.getElementById("refreshEnquiriesBtn");
+  const exportCsvBtn = document.getElementById("exportCsvBtn");
+  const clearEnquiriesBtn = document.getElementById("clearEnquiriesBtn");
 
   const isHex = (v) => /^#[0-9a-fA-F]{6}$/.test(String(v || "").trim());
 
@@ -193,6 +199,118 @@
     clearInterval(timerHandle);
     timerHandle = setInterval(updateClock, 30000);
     await loadConfig();
+    renderEnquiries();
+  }
+
+  /* Saved Enquiries List */
+  function readEnquiries() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(ENQUIRIES_KEY) || "[]");
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function renderEnquiries() {
+    const items = readEnquiries();
+    if (enquiryCountBadge) enquiryCountBadge.textContent = String(items.length);
+    if (!enquiryList) return;
+
+    enquiryList.textContent = "";
+
+    if (items.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "enquiry-empty";
+      empty.textContent = "No enquiries saved yet. When someone submits the WhatsApp enquiry form on this browser, their details appear here.";
+      enquiryList.appendChild(empty);
+      return;
+    }
+
+    items.forEach((entry) => {
+      const card = document.createElement("article");
+      card.className = "enquiry-item";
+
+      const head = document.createElement("div");
+      head.className = "enquiry-item-head";
+
+      const nameEl = document.createElement("strong");
+      nameEl.textContent = String(entry.name || "Unknown");
+
+      const dateEl = document.createElement("small");
+      const dt = entry.createdAt ? new Date(entry.createdAt) : null;
+      dateEl.textContent = dt && !Number.isNaN(dt.getTime())
+        ? dt.toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })
+        : "";
+
+      head.appendChild(nameEl);
+      head.appendChild(dateEl);
+      card.appendChild(head);
+
+      if (entry.email) {
+        const emailLink = document.createElement("a");
+        emailLink.className = "enquiry-email";
+        emailLink.href = `mailto:${encodeURIComponent(String(entry.email))}`;
+        emailLink.textContent = String(entry.email);
+        card.appendChild(emailLink);
+      }
+
+      const msgEl = document.createElement("p");
+      msgEl.textContent = String(entry.message || "");
+      card.appendChild(msgEl);
+
+      enquiryList.appendChild(card);
+    });
+  }
+
+  const csvCell = (val) => {
+    const str = String(val ?? "");
+    const safe = /^[=+\-@\t\r]/.test(str) ? `'${str}` : str;
+    return `"${safe.replace(/"/g, '""')}"`;
+  };
+
+  if (refreshEnquiriesBtn) {
+    refreshEnquiriesBtn.addEventListener("click", () => {
+      renderEnquiries();
+      setStatus(studioStatus, "Enquiries list refreshed.", "ok");
+    });
+  }
+
+  if (exportCsvBtn) {
+    exportCsvBtn.addEventListener("click", () => {
+      const items = readEnquiries();
+      if (items.length === 0) {
+        setStatus(studioStatus, "No enquiries to export yet.", "error");
+        return;
+      }
+      const rows = [
+        ["Date", "Name", "Email", "Message"].map(csvCell).join(","),
+        ...items.map((e) => [e.createdAt || "", e.name || "", e.email || "", e.message || ""].map(csvCell).join(","))
+      ];
+      const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "butterfly-pea-enquiries.csv";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      setStatus(studioStatus, `Exported ${items.length} enquiry record(s) to CSV.`, "ok");
+    });
+  }
+
+  if (clearEnquiriesBtn) {
+    clearEnquiriesBtn.addEventListener("click", () => {
+      if (!readEnquiries().length) return;
+      try {
+        localStorage.removeItem(ENQUIRIES_KEY);
+      } catch {
+        /* ignore */
+      }
+      renderEnquiries();
+      setStatus(studioStatus, "Cleared saved enquiries in this browser.", "ok");
+    });
   }
 
   if (getSession()) {

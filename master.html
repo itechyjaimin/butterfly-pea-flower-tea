@@ -88,6 +88,9 @@
             <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="hero">Hero Copy</button>
             <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="contact">Contact &amp; Specs</button>
             <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sections">Sections</button>
+            <button type="button" class="tab-btn tab-btn-full" role="tab" aria-selected="false" data-tab="enquiries">
+              Enquiries <span class="count-badge" id="enquiryCountBadge">0</span>
+            </button>
           </div>
 
           <form id="customizerForm" novalidate>
@@ -250,6 +253,23 @@
                   <li>Replace <code>site-config.json</code> in your GitHub repo folder.</li>
                   <li>Commit &amp; push to <code>main</code> — GitHub Pages updates automatically!</li>
                 </ol>
+              </div>
+            </div>
+            <!-- Tab 5: Saved Enquiries / Contacts List -->
+            <div class="tab-pane hidden" data-pane="enquiries">
+              <div class="enquiry-toolbar">
+                <strong>Saved Contacts</strong>
+                <div class="enquiry-toolbar-actions">
+                  <button type="button" class="dev-btn" id="refreshEnquiriesBtn">Refresh</button>
+                  <button type="button" class="dev-btn" id="exportCsvBtn">Export CSV</button>
+                  <button type="button" class="dev-btn dev-btn-danger" id="clearEnquiriesBtn">Clear</button>
+                </div>
+              </div>
+
+              <div class="enquiry-list" id="enquiryList" aria-live="polite"></div>
+
+              <div class="publish-box">
+                <strong>Static Hosting Note:</strong> Entries shown here are saved locally in this browser when someone clicks <em>Send on WhatsApp</em>. To collect enquiries from <strong>all visitors worldwide</strong> into one central inbox or Google Sheet, connect a free service like <strong>Formspree</strong>, <strong>Web3Forms</strong>, or <strong>Google Apps Script</strong>.
               </div>
             </div>
           </form>
