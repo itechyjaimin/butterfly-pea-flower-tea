@@ -2,19 +2,52 @@
   "use strict";
 
   /* ----------------------------------------------------------
-     Client-side preview gate (SHA-256 salted passphrase hash)
+     Master Customization Studio (Client-side preview lock)
      Default passphrase: Ridyham@2026
-     NOTE: GitHub Pages is static hosting—never store real
-     secrets or customer data inside client-side HTML/JS.
   ---------------------------------------------------------- */
   const SALT = "nbr-bpt-2026-v1:";
   const PASS_HASH = "16f23b4cf24ff4871a2263c65ab4adec04b90ad1daffd436b1e6f18062e8afa1";
   const SESSION_KEY = "nbr_master_session_v1";
   const ATTEMPT_KEY = "nbr_master_attempts_v1";
+  const CONFIG_KEY = "nbr_site_config_v1";
   const SESSION_TTL_MS = 30 * 60 * 1000;
   const MAX_ATTEMPTS = 5;
   const LOCKOUT_MS = 2 * 60 * 1000;
-  const WHATSAPP_NUMBER = "919898583789";
+
+  const DEFAULT_CONFIG = {
+    brandName: "Natural by Ridyham",
+    organicTag: "certified organic",
+    headlineTop: "Butterfly Pea",
+    headlineAccent: "Flower Tea",
+    subtitle: "Premium Quality Herbal Tea — Soothing Aroma & Delicate Taste",
+    intro: "Perfect at any time, morning or night. Start your day with a refreshing cup, or unwind in the evening with this naturally calming herbal tea.",
+    primaryColor: "#2D3A8C",
+    lavenderColor: "#E6E4F2",
+    bgColor: "#FFFFFF",
+    inkColor: "#1F2430",
+    whatsappNumber: "919898583789",
+    whatsappDisplay: "+91 98985 83789",
+    whatsappMessage: "Hi, I would like to enquire about Butterfly Pea Flower Tea (100g).",
+    emailPrimary: "info@ridyhamglobalsolutions.com",
+    emailSecondary: "ridyhamglobalsolutions@gmail.com",
+    websiteUrl: "https://www.ridyhamglobalsolutions.com",
+    websiteDisplay: "www.ridyhamglobalsolutions.com",
+    ingredients: "100% Butterfly Pea Flower",
+    netWeight: "100g",
+    bestBefore: "18 months from the date of manufacturing",
+    storage: "Store under cool & dry condition",
+    fssai: "10725994000111",
+    companyName: "Ridyham Global Solutions",
+    showBenefits: true,
+    showBrew: true,
+    showSpecs: true,
+    showEnquiry: true,
+    showFloatingWa: true
+  };
+
+  let baseConfig = { ...DEFAULT_CONFIG };
+  let draftConfig = { ...DEFAULT_CONFIG };
+  let timerHandle = null;
 
   const loginView = document.getElementById("loginView");
   const dashboardView = document.getElementById("dashboardView");
@@ -23,55 +56,37 @@
   const loginStatus = document.getElementById("loginStatus");
   const logoutBtn = document.getElementById("logoutBtn");
   const sessionTimer = document.getElementById("sessionTimer");
+  const studioStatus = document.getElementById("studioStatus");
+  const customizerForm = document.getElementById("customizerForm");
+  const previewFrame = document.getElementById("previewFrame");
+  const iframeWrap = document.getElementById("iframeWrap");
+  const saveBtn = document.getElementById("saveBtn");
+  const exportBtn = document.getElementById("exportBtn");
+  const resetBtn = document.getElementById("resetBtn");
+  const refreshPreviewBtn = document.getElementById("refreshPreviewBtn");
 
-  let timerHandle = null;
-
-  const sanitize = (str, max) =>
-    String(str || "")
-      .replace(/[\u0000-\u001F\u007F]/g, " ")
-      .replace(/\s+/g, " ")
-      .trim()
-      .slice(0, max);
+  const isHex = (v) => /^#[0-9a-fA-F]{6}$/.test(String(v || "").trim());
 
   async function sha256Hex(text) {
-    const data = new TextEncoder().encode(text);
-    const digest = await crypto.subtle.digest("SHA-256", data);
+    const buf = new TextEncoder().encode(text);
+    const digest = await crypto.subtle.digest("SHA-256", buf);
     return Array.from(new Uint8Array(digest))
       .map((b) => b.toString(16).padStart(2, "0"))
       .join("");
   }
 
-  function getAttempts() {
-    try {
-      const raw = JSON.parse(sessionStorage.getItem(ATTEMPT_KEY) || "{}");
-      return {
-        count: Number(raw.count) || 0,
-        lockUntil: Number(raw.lockUntil) || 0
-      };
-    } catch {
-      return { count: 0, lockUntil: 0 };
-    }
-  }
-
-  function saveAttempts(state) {
-    try {
-      sessionStorage.setItem(ATTEMPT_KEY, JSON.stringify(state));
-    } catch {
-      /* ignore storage errors */
-    }
-  }
-
-  function setStatus(el, message, isError = false) {
+  function setStatus(el, msg, kind = "") {
     if (!el) return;
-    el.textContent = message;
-    el.classList.toggle("is-error", isError);
+    el.textContent = msg;
+    el.classList.remove("is-error", "is-ok");
+    if (kind === "error") el.classList.add("is-error");
+    if (kind === "ok") el.classList.add("is-ok");
   }
 
   function getSession() {
     try {
       const raw = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
-      if (!raw || typeof raw.expiresAt !== "number") return null;
-      if (Date.now() > raw.expiresAt) {
+      if (!raw || typeof raw.expiresAt !== "number" || Date.now() > raw.expiresAt) {
         sessionStorage.removeItem(SESSION_KEY);
         return null;
       }
@@ -81,28 +96,34 @@
     }
   }
 
-  function updateSessionClock() {
+  function getAttempts() {
+    try {
+      const raw = JSON.parse(sessionStorage.getItem(ATTEMPT_KEY) || "{}");
+      return { count: Number(raw.count) || 0, lockUntil: Number(raw.lockUntil) || 0 };
+    } catch {
+      return { count: 0, lockUntil: 0 };
+    }
+  }
+
+  function saveAttempts(state) {
+    try {
+      sessionStorage.setItem(ATTEMPT_KEY, JSON.stringify(state));
+    } catch {
+      /* ignore */
+    }
+  }
+
+  function updateClock() {
     const session = getSession();
     if (!session) {
-      lockDashboard();
+      lockStudio();
       return;
     }
-    const minsLeft = Math.max(1, Math.ceil((session.expiresAt - Date.now()) / 60000));
-    if (sessionTimer) {
-      sessionTimer.textContent = `Session active • ${minsLeft} min left`;
-    }
+    const mins = Math.max(1, Math.ceil((session.expiresAt - Date.now()) / 60000));
+    if (sessionTimer) sessionTimer.textContent = `Session active • ${mins}m left`;
   }
 
-  function showDashboard() {
-    loginView.classList.add("hidden");
-    dashboardView.classList.remove("hidden");
-    logoutBtn.classList.remove("hidden");
-    updateSessionClock();
-    clearInterval(timerHandle);
-    timerHandle = setInterval(updateSessionClock, 30000);
-  }
-
-  function lockDashboard() {
+  function lockStudio() {
     clearInterval(timerHandle);
     try {
       sessionStorage.removeItem(SESSION_KEY);
@@ -115,10 +136,70 @@
     if (passphraseInput) passphraseInput.value = "";
   }
 
-  if (getSession()) {
-    showDashboard();
+  function populateForm(cfg) {
+    if (!customizerForm) return;
+    customizerForm.querySelectorAll("[data-key]").forEach((input) => {
+      const key = input.dataset.key;
+      if (input.type === "checkbox") {
+        input.checked = Boolean(cfg[key]);
+      } else {
+        input.value = cfg[key] ?? "";
+      }
+    });
+    customizerForm.querySelectorAll("[data-hex-for]").forEach((hexInput) => {
+      const key = hexInput.dataset.hexFor;
+      hexInput.value = cfg[key] ?? "";
+    });
   }
 
+  function pushLivePreview() {
+    if (previewFrame && previewFrame.contentWindow) {
+      previewFrame.contentWindow.postMessage(
+        { type: "NBR_LIVE_CONFIG", payload: draftConfig },
+        window.location.origin
+      );
+    }
+  }
+
+  async function loadConfig() {
+    try {
+      const res = await fetch("site-config.json", { cache: "no-store" });
+      if (res.ok) {
+        const remote = await res.json();
+        baseConfig = { ...DEFAULT_CONFIG, ...remote };
+      }
+    } catch {
+      baseConfig = { ...DEFAULT_CONFIG };
+    }
+
+    let local = null;
+    try {
+      const raw = localStorage.getItem(CONFIG_KEY);
+      if (raw) local = JSON.parse(raw);
+    } catch {
+      local = null;
+    }
+
+    draftConfig = local ? { ...baseConfig, ...local } : { ...baseConfig };
+    populateForm(draftConfig);
+    pushLivePreview();
+  }
+
+  async function showStudio() {
+    loginView.classList.add("hidden");
+    dashboardView.classList.remove("hidden");
+    logoutBtn.classList.remove("hidden");
+    updateClock();
+    clearInterval(timerHandle);
+    timerHandle = setInterval(updateClock, 30000);
+    await loadConfig();
+  }
+
+  if (getSession()) {
+    showStudio();
+  }
+
+  /* Login Handler */
   if (loginForm && passphraseInput) {
     loginForm.addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -126,13 +207,13 @@
       const attempts = getAttempts();
       if (attempts.lockUntil > Date.now()) {
         const secs = Math.ceil((attempts.lockUntil - Date.now()) / 1000);
-        setStatus(loginStatus, `Too many attempts. Try again in ${secs}s.`, true);
+        setStatus(loginStatus, `Too many attempts. Try again in ${secs}s.`, "error");
         return;
       }
 
       const candidate = passphraseInput.value;
       if (!candidate) {
-        setStatus(loginStatus, "Please enter your passphrase.", true);
+        setStatus(loginStatus, "Please enter your passphrase.", "error");
         passphraseInput.focus();
         return;
       }
@@ -149,19 +230,15 @@
           /* ignore */
         }
         setStatus(loginStatus, "");
-        showDashboard();
+        showStudio();
       } else {
         const nextCount = attempts.count + 1;
         if (nextCount >= MAX_ATTEMPTS) {
           saveAttempts({ count: 0, lockUntil: Date.now() + LOCKOUT_MS });
-          setStatus(loginStatus, "Locked for 2 minutes after 5 failed attempts.", true);
+          setStatus(loginStatus, "Locked for 2 minutes after 5 failed attempts.", "error");
         } else {
           saveAttempts({ count: nextCount, lockUntil: 0 });
-          setStatus(
-            loginStatus,
-            `Incorrect passphrase (${MAX_ATTEMPTS - nextCount} attempts remaining).`,
-            true
-          );
+          setStatus(loginStatus, `Incorrect passphrase (${MAX_ATTEMPTS - nextCount} left).`, "error");
         }
         passphraseInput.select();
       }
@@ -170,81 +247,129 @@
 
   if (logoutBtn) {
     logoutBtn.addEventListener("click", () => {
-      lockDashboard();
+      lockStudio();
       setStatus(loginStatus, "Signed out cleanly.");
     });
   }
 
-  /* ----------------------------------------------------------
-     WhatsApp Order Link Builder
-  ---------------------------------------------------------- */
-  const orderLinkForm = document.getElementById("orderLinkForm");
-  const custName = document.getElementById("custName");
-  const pouchQty = document.getElementById("pouchQty");
-  const orderNote = document.getElementById("orderNote");
-  const generatedBox = document.getElementById("generatedBox");
-  const generatedUrl = document.getElementById("generatedUrl");
-  const copyUrlBtn = document.getElementById("copyUrlBtn");
-  const openWaBtn = document.getElementById("openWaBtn");
-  const builderStatus = document.getElementById("builderStatus");
+  /* Tabs */
+  const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
+  const tabPanes = Array.from(document.querySelectorAll(".tab-pane"));
 
-  if (orderLinkForm) {
-    orderLinkForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const name = sanitize(custName.value, 80) || "Customer";
-      const qty = Math.min(500, Math.max(1, Number.parseInt(pouchQty.value, 10) || 1));
-      const note = sanitize(orderNote.value, 300);
+  tabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.tab;
+      tabBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+      tabPanes.forEach((pane) => {
+        pane.classList.toggle("hidden", pane.dataset.pane !== target);
+      });
+    });
+  });
 
-      const textParts = [
-        `Hello ${name},`,
-        `Thank you for your interest in Natural by Ridyham — Butterfly Pea Flower Tea (100g).`,
-        `Quantity: ${qty} pouch(es)`
-      ];
-      if (note) textParts.push(`Note: ${note}`);
+  /* Live Editor Sync */
+  if (customizerForm) {
+    const handleEdit = (event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement)) return;
 
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(textParts.join("\n"))}`;
-      generatedUrl.value = url;
-      openWaBtn.href = url;
-      generatedBox.classList.remove("hidden");
-      setStatus(builderStatus, "WhatsApp order link ready.");
+      const key = target.dataset.key;
+      const hexFor = target.dataset.hexFor;
+
+      if (key) {
+        draftConfig[key] = target.type === "checkbox" ? target.checked : target.value;
+        if (target.type === "color") {
+          const hexInput = customizerForm.querySelector(`[data-hex-for="${key}"]`);
+          if (hexInput) hexInput.value = target.value.toUpperCase();
+        }
+        pushLivePreview();
+      } else if (hexFor && isHex(target.value)) {
+        draftConfig[hexFor] = target.value.toUpperCase();
+        const colorInput = customizerForm.querySelector(`[data-key="${hexFor}"]`);
+        if (colorInput) colorInput.value = target.value;
+        pushLivePreview();
+      }
+    };
+
+    customizerForm.addEventListener("input", handleEdit);
+    customizerForm.addEventListener("change", handleEdit);
+  }
+
+  if (previewFrame) {
+    previewFrame.addEventListener("load", () => {
+      pushLivePreview();
     });
   }
 
-  if (copyUrlBtn && generatedUrl) {
-    copyUrlBtn.addEventListener("click", async () => {
-      if (!generatedUrl.value) return;
+  /* Device Preview Toggle */
+  const devBtns = Array.from(document.querySelectorAll(".dev-btn[data-view]"));
+  devBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const mobile = btn.dataset.view === "mobile";
+      devBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+      if (iframeWrap) iframeWrap.classList.toggle("is-mobile", mobile);
+    });
+  });
+
+  if (refreshPreviewBtn && previewFrame) {
+    refreshPreviewBtn.addEventListener("click", () => {
+      previewFrame.src = "index.html";
+    });
+  }
+
+  /* Save Preview */
+  if (saveBtn) {
+    saveBtn.addEventListener("click", () => {
       try {
-        await navigator.clipboard.writeText(generatedUrl.value);
-        setStatus(builderStatus, "Link copied to clipboard.");
+        localStorage.setItem(CONFIG_KEY, JSON.stringify(draftConfig));
+        pushLivePreview();
+        setStatus(
+          studioStatus,
+          "Preview saved in this browser! Open index.html to see it, or Export site-config.json to publish to everyone.",
+          "ok"
+        );
       } catch {
-        generatedUrl.select();
-        setStatus(builderStatus, "Press Ctrl+C to copy the selected link.");
+        setStatus(studioStatus, "Could not save preview in browser storage.", "error");
       }
     });
   }
 
-  /* ----------------------------------------------------------
-     Copy / Paste / Right-Click Deterrents (outside inputs)
-  ---------------------------------------------------------- */
-  const isField = (el) =>
-    el instanceof HTMLElement &&
-    (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable);
-
-  document.addEventListener("contextmenu", (event) => {
-    if (!isField(event.target)) event.preventDefault();
-  });
-
-  ["copy", "cut", "dragstart"].forEach((evtName) => {
-    document.addEventListener(evtName, (event) => {
-      if (!isField(event.target)) event.preventDefault();
+  /* Export site-config.json */
+  if (exportBtn) {
+    exportBtn.addEventListener("click", () => {
+      const json = `${JSON.stringify(draftConfig, null, 2)}\n`;
+      const blob = new Blob([json], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "site-config.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      setStatus(
+        studioStatus,
+        "Downloaded site-config.json! Replace site-config.json in your GitHub repo and push to make changes live for all visitors.",
+        "ok"
+      );
     });
-  });
+  }
 
-  document.addEventListener("keydown", (event) => {
-    const key = event.key.toLowerCase();
-    const mod = event.ctrlKey || event.metaKey;
-    if (event.key === "F12" || (mod && event.shiftKey && ["i", "j", "c"].includes(key)) || (mod && ["u", "s"].includes(key))) {
-      event.preventDefault();
-    }
-  });
+  /* Reset Defaults */
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      try {
+        localStorage.removeItem(CONFIG_KEY);
+      } catch {
+        /* ignore */
+      }
+      draftConfig = { ...baseConfig };
+      populateForm(draftConfig);
+      pushLivePreview();
+      setStatus(studioStatus, "Reset to committed site-config.json defaults.", "ok");
+    });
+  }
 })();
