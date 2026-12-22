@@ -20,8 +20,14 @@ A modern, single-page, 3D animated product landing page for **Natural by Ridyham
 ```text
 butterfly-pea-flower-tea/
 ├── assets/
+│   ├── fonts/
+│   │   ├── ArgentumSans-VF.ttf
+│   │   ├── BlandfordFree.ttf
+│   │   ├── ComicBold.ttf
+│   │   └── LullabiesText.ttf
+│   ├── back-mockup.jpg
 │   ├── front-mockup.jpg
-│   └── back-mockup.jpg
+│   └── logo.png
 ├── .gitignore
 ├── index.html
 ├── README.md

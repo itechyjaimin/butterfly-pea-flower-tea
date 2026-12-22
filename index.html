@@ -10,10 +10,8 @@
   <meta property="og:image" content="assets/front-mockup.jpg">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#2D3A8C">
+  <link rel="icon" type="image/png" href="assets/logo.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -24,7 +22,7 @@
   <header class="site-header" id="siteHeader">
     <div class="container nav-inner">
       <a href="#hero" class="brand-mark" aria-label="Natural by Ridyham Home">
-        <span class="brand-dot" aria-hidden="true"></span>
+        <img src="assets/logo.png" alt="Natural by Ridyham logo" class="brand-logo" width="38" height="38">
         <span class="brand-text">Natural by <strong>Ridyham</strong></span>
       </a>
 
@@ -61,8 +59,11 @@
       <div class="container hero-grid">
         <div class="hero-copy">
           <div class="eyebrow-row reveal-up">
-            <span class="brand-pill">Natural by Ridyham</span>
-            <span class="organic-tag">Certified Organic</span>
+            <span class="brand-pill">
+              <img src="assets/logo.png" alt="" class="pill-logo" width="20" height="20" aria-hidden="true">
+              Natural by Ridyham
+            </span>
+            <span class="organic-tag">certified organic</span>
           </div>
 
           <h1 class="hero-title reveal-up" style="--delay: 80ms">
@@ -476,7 +477,12 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <strong>Natural by Ridyham</strong>
+        <div class="footer-logo-row">
+          <span class="footer-logo-badge">
+            <img src="assets/logo.png" alt="Natural by Ridyham logo" width="32" height="32">
+          </span>
+          <strong>Natural by Ridyham</strong>
+        </div>
         <span>Butterfly Pea Flower Tea • 100g Plastic-Free Pouch</span>
       </div>
       <div class="footer-links">

@@ -3,6 +3,41 @@
    Modern Botanical 3D Single-Page Landing Styles
    ========================================================== */
 
+/* ==========================================================
+   Product Packaging Fonts (self-hosted from assets/fonts)
+   ========================================================== */
+@font-face {
+  font-family: "Argentum Sans";
+  src: url("assets/fonts/ArgentumSans-VF.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lullabies Text";
+  src: url("assets/fonts/LullabiesText.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Blandford Free";
+  src: url("assets/fonts/BlandfordFree.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Comic Bold";
+  src: url("assets/fonts/ComicBold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --royal: #2D3A8C;
   --royal-deep: #1E2868;
@@ -25,8 +60,10 @@
   --radius-lg: 26px;
   --radius-pill: 999px;
 
-  --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Lullabies Text", "Argentum Sans", sans-serif;
+  --font-sans: "Argentum Sans", system-ui, -apple-system, sans-serif;
+  --font-organic: "Blandford Free", "Lullabies Text", sans-serif;
+  --font-accent: "Comic Bold", "Argentum Sans", sans-serif;
 
   /* Live 3D tilt variables updated by JS */
   --tilt-x: 0deg;
@@ -165,17 +202,18 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  font-size: 0.98rem;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
   color: var(--royal);
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
 }
 
-.brand-dot {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--royal), #7B74C4);
-  box-shadow: 0 0 0 4px rgba(230, 228, 242, 0.9);
+.brand-logo {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 6px rgba(45, 58, 140, 0.16));
 }
 
 .brand-text strong {
@@ -353,31 +391,40 @@ button {
 .brand-pill {
   display: inline-flex;
   align-items: center;
-  padding: 0.34rem 0.9rem;
+  gap: 0.45rem;
+  padding: 0.34rem 0.9rem 0.34rem 0.55rem;
   border-radius: var(--radius-pill);
   background: var(--lavender);
   color: var(--royal);
-  font-size: 0.82rem;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
+.pill-logo {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
 .organic-tag {
-  font-family: var(--font-display);
-  font-style: italic;
+  font-family: var(--font-organic);
   font-weight: 600;
-  font-size: 1.18rem;
+  font-size: 1.38rem;
+  letter-spacing: 0.01em;
   color: var(--organic-earth);
 }
 
 .hero-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.9rem, 6vw, 4.85rem);
+  font-size: clamp(2.45rem, 5vw, 4rem);
   font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.015em;
+  line-height: 1.12;
+  letter-spacing: 0.01em;
   color: var(--royal);
 }
 
@@ -401,8 +448,9 @@ button {
 
 .hero-subtitle {
   margin: 1.15rem 0 0.7rem;
-  font-size: clamp(1.04rem, 1.8vw, 1.2rem);
-  font-weight: 600;
+  font-family: var(--font-accent);
+  font-size: clamp(1rem, 1.6vw, 1.16rem);
+  font-weight: 700;
   color: var(--royal-soft);
 }
 
@@ -716,8 +764,8 @@ button {
 .section-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.1rem, 4.2vw, 3.1rem);
-  line-height: 1.1;
+  font-size: clamp(1.85rem, 3.6vw, 2.65rem);
+  line-height: 1.18;
   color: var(--royal);
 }
 
@@ -1366,10 +1414,34 @@ button {
   gap: 1.2rem;
 }
 
+.footer-logo-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.35rem;
+}
+
+.footer-logo-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--white);
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+}
+
+.footer-logo-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .footer-brand strong {
   display: block;
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: 1.25rem;
   color: var(--white);
 }
 
