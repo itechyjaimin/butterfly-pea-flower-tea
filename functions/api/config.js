@@ -33,7 +33,10 @@ function sanitizeConfig(raw) {
     bestBefore: 100,
     storage: 100,
     fssai: 30,
-    companyName: 80
+    companyName: 80,
+    reviewsKicker: 60,
+    reviewsTitle: 100,
+    reviewsDesc: 220
   };
 
   for (const [key, max] of Object.entries(textLimits)) {
@@ -57,8 +60,21 @@ function sanitizeConfig(raw) {
     if (isHex(raw[colorKey])) out[colorKey] = String(raw[colorKey]).toUpperCase();
   }
 
-  for (const boolKey of ["showBenefits", "showBrew", "showSpecs", "showEnquiry", "showFloatingWa"]) {
+  for (const boolKey of ["showBenefits", "showBrew", "showSpecs", "showReviews", "showEnquiry", "showFloatingWa"]) {
     if (typeof raw[boolKey] === "boolean") out[boolKey] = raw[boolKey];
+  }
+
+  if (Array.isArray(raw.reviews)) {
+    out.reviews = raw.reviews.slice(0, 20).map((item) => {
+      const r = Number.parseInt(item && item.rating, 10);
+      const rating = Number.isFinite(r) ? Math.min(5, Math.max(1, r)) : 5;
+      return {
+        name: cleanText(item && item.name, 60) || "Customer",
+        location: cleanText(item && item.location, 60),
+        rating,
+        text: cleanText(item && item.text, 320)
+      };
+    }).filter((item) => item.text.length > 0);
   }
 
   out.updatedAt = new Date().toISOString();

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Natural by Ridyham — Instagram Story (1080x1920)</title>
+  <style>
+    @font-face {
+      font-family: "Argentum Sans";
+      src: url("../assets/fonts/ArgentumSans-VF.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Lullabies Text";
+      src: url("../assets/fonts/LullabiesText.ttf") format("truetype");
+      font-weight: 400 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Blandford Free";
+      src: url("../assets/fonts/BlandfordFree.ttf") format("truetype");
+      font-weight: 400 700;
+      font-style: normal;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      font-family: "Argentum Sans", system-ui, sans-serif;
+      color: #1F2430;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(230, 228, 242, 0.98) 0%, transparent 48%),
+        radial-gradient(circle at 86% 32%, rgba(182, 176, 226, 0.55) 0%, transparent 44%),
+        radial-gradient(circle at 22% 76%, rgba(230, 228, 242, 0.9) 0%, transparent 50%),
+        radial-gradient(circle at 82% 88%, rgba(45, 58, 140, 0.16) 0%, transparent 46%),
+        #FFFFFF;
+    }
+
+    .story {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      padding: 132px 72px 300px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    /* Ambient watercolor petals */
+    .petal {
+      position: absolute;
+      border-radius: 75% 15% 75% 15%;
+      background: linear-gradient(145deg, rgba(45, 58, 140, 0.24), rgba(145, 138, 204, 0.34));
+      pointer-events: none;
+    }
+    .p1 { width: 42px; height: 60px; top: 190px; left: 82px; transform: rotate(-28deg); opacity: 0.72; }
+    .p2 { width: 32px; height: 46px; top: 310px; right: 98px; transform: rotate(36deg); opacity: 0.55; }
+    .p3 { width: 54px; height: 76px; top: 690px; left: 48px; transform: rotate(18deg); opacity: 0.45; filter: blur(1px); }
+    .p4 { width: 38px; height: 54px; top: 980px; right: 56px; transform: rotate(-42deg); opacity: 0.62; }
+    .p5 { width: 28px; height: 40px; top: 1320px; left: 104px; transform: rotate(52deg); opacity: 0.52; }
+    .p6 { width: 46px; height: 66px; bottom: 290px; right: 86px; transform: rotate(-22deg); opacity: 0.42; filter: blur(1px); }
+
+    /* Soft top shimmer */
+    .top-arc {
+      position: absolute;
+      top: -220px;
+      left: 50%;
+      width: 1180px;
+      height: 540px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(230, 228, 242, 0.85) 0%, rgba(230, 228, 242, 0.15) 60%, transparent 78%);
+      z-index: 0;
+    }
+
+    /* Header lockup */
+    .brand-block {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 36px 14px 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid rgba(45, 58, 140, 0.16);
+      box-shadow: 0 18px 42px -20px rgba(45, 58, 140, 0.3);
+    }
+
+    .brand-pill img {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+    }
+
+    .brand-pill span {
+      font-family: "Lullabies Text", sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #2D3A8C;
+      text-transform: uppercase;
+    }
+
+    .organic {
+      font-family: "Blandford Free", "Lullabies Text", sans-serif;
+      font-size: 46px;
+      color: #8B4A32;
+      letter-spacing: 0.01em;
+    }
+
+    /* Headline */
+    .headline-wrap {
+      position: relative;
+      z-index: 2;
+      margin-top: -8px;
+    }
+
+    h1 {
+      font-family: "Lullabies Text", sans-serif;
+      font-size: 98px;
+      line-height: 1.04;
+      color: #2D3A8C;
+      letter-spacing: 0.01em;
+      text-shadow: 0 8px 28px rgba(45, 58, 140, 0.1);
+    }
+
+    .accent-line {
+      position: relative;
+      display: inline-block;
+      color: #1F2430;
+      margin-top: 6px;
+    }
+
+    .accent-line::before {
+      content: "";
+      position: absolute;
+      left: -24px;
+      right: -24px;
+      bottom: 8px;
+      height: 34px;
+      border-radius: 999px;
+      background: #E6E4F2;
+      z-index: -1;
+    }
+
+    .subline {
+      margin-top: 22px;
+      font-size: 32px;
+      font-weight: 600;
+      color: #4856A8;
+      letter-spacing: 0.01em;
+    }
+
+    /* Hero 3D pouch stage */
+    .stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 675px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .halo {
+      position: absolute;
+      width: 650px;
+      height: 650px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(230, 228, 242, 0.98) 0%, rgba(230, 228, 242, 0.42) 56%, transparent 74%);
+      z-index: 0;
+    }
+
+    .ring-outer {
+      position: absolute;
+      width: 710px;
+      height: 710px;
+      border-radius: 50%;
+      border: 2.5px dashed rgba(45, 58, 140, 0.22);
+      z-index: 0;
+    }
+
+    .ring-inner {
+      position: absolute;
+      width: 570px;
+      height: 570px;
+      border-radius: 50%;
+      border: 2px solid rgba(45, 58, 140, 0.1);
+      z-index: 0;
+    }
+
+    .pouch-frame {
+      position: relative;
+      z-index: 2;
+      width: 468px;
+      height: 624px;
+      border-radius: 40px;
+      overflow: hidden;
+      border: 4px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 46px 96px -28px rgba(45, 58, 140, 0.44),
+        0 18px 40px -16px rgba(31, 36, 48, 0.22);
+      transform: perspective(1400px) rotateY(-6deg) rotateZ(-1.5deg);
+    }
+
+    .pouch-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .pouch-shadow {
+      position: absolute;
+      bottom: -8px;
+      width: 440px;
+      height: 52px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(45, 58, 140, 0.34) 0%, transparent 70%);
+      filter: blur(10px);
+      z-index: 1;
+    }
+
+    /* Orbiting floating badges */
+    .float-badge {
+      position: absolute;
+      z-index: 3;
+      padding: 16px 26px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 2px solid rgba(45, 58, 140, 0.16);
+      box-shadow: 0 18px 40px -16px rgba(45, 58, 140, 0.32);
+      font-size: 24px;
+      font-weight: 700;
+      color: #2D3A8C;
+      white-space: nowrap;
+    }
+
+    .b-left {
+      top: 120px;
+      left: 6px;
+      transform: rotate(-4deg);
+    }
+
+    .b-right {
+      top: 290px;
+      right: 2px;
+      transform: rotate(3.5deg);
+      background: #2D3A8C;
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+
+    .b-bottom {
+      bottom: 84px;
+      left: 16px;
+      transform: rotate(2deg);
+    }
+
+    /* Benefits strip */
+    .pros-row {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      width: 100%;
+      margin-bottom: 28px;
+    }
+
+    .pro-chip {
+      padding: 22px 18px;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid rgba(45, 58, 140, 0.14);
+      box-shadow: 0 16px 34px -20px rgba(45, 58, 140, 0.25);
+    }
+
+    .pro-chip strong {
+      display: block;
+      font-size: 25px;
+      color: #2D3A8C;
+      margin-bottom: 4px;
+    }
+
+    .pro-chip span {
+      display: block;
+      font-size: 20px;
+      color: #4E5568;
+      font-weight: 500;
+    }
+
+    /* Bottom Glassmorphic CTA */
+    .cta-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 30px 38px;
+      margin-top: 6px;
+      border-radius: 34px;
+      background: linear-gradient(135deg, #2D3A8C 0%, #1E2868 100%);
+      color: #FFFFFF;
+      box-shadow: 0 28px 60px -22px rgba(45, 58, 140, 0.65);
+    }
+
+    .cta-eyebrow {
+      font-size: 20px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #E6E4F2;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .cta-main {
+      font-family: "Lullabies Text", sans-serif;
+      font-size: 38px;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .cta-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      font-size: 21px;
+      font-weight: 600;
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+
+    /* Dedicated Link Sticker breathing hint (leaves clear zone for IG sticker) */
+    .sticker-arrow {
+      position: absolute;
+      bottom: 230px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(45, 58, 140, 0.72);
+      z-index: 2;
+      white-space: nowrap;
+    }
+
+    .cta-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #E6E4F2;
+    }
+  </style>
+</head>
+<body>
+  <div class="story">
+    <div class="top-arc"></div>
+    <span class="petal p1"></span>
+    <span class="petal p2"></span>
+    <span class="petal p3"></span>
+    <span class="petal p4"></span>
+    <span class="petal p5"></span>
+    <span class="petal p6"></span>
+
+    <div class="brand-block">
+      <div class="brand-pill">
+        <img src="../assets/logo.webp" alt="Natural by Ridyham">
+        <span>Natural by Ridyham</span>
+      </div>
+      <div class="organic">certified organic</div>
+    </div>
+
+    <div class="headline-wrap">
+      <h1>
+        Butterfly Pea<br>
+        <span class="accent-line">Flower Tea</span>
+      </h1>
+      <p class="subline">Soothing Aroma &amp; Delicate Taste • 100g</p>
+    </div>
+
+    <div class="stage">
+      <div class="halo"></div>
+      <div class="ring-outer"></div>
+      <div class="ring-inner"></div>
+      <div class="pouch-shadow"></div>
+
+      <div class="float-badge b-left">100% Natural</div>
+      <div class="float-badge b-right">Plastic-Free</div>
+      <div class="float-badge b-bottom">Morning or Night</div>
+
+      <div class="pouch-frame">
+        <img src="../assets/front-mockup.webp" alt="Butterfly Pea Flower Tea 100g pouch">
+      </div>
+    </div>
+
+    <div class="pros-row">
+      <div class="pro-chip">
+        <strong>Stress Relief</strong>
+        <span>Calm &amp; Unwind</span>
+      </div>
+      <div class="pro-chip">
+        <strong>Anti-Ageing</strong>
+        <span>Hair &amp; Skin Glow</span>
+      </div>
+      <div class="pro-chip">
+        <strong>Royal Blue</strong>
+        <span>Natural Colorant</span>
+      </div>
+    </div>
+
+    <div class="cta-card">
+      <div class="cta-eyebrow">Tap Link Below or DM Us</div>
+      <div class="cta-main">Order Your 100g Pouch Today</div>
+      <div class="cta-meta">
+        <span>WhatsApp: +91 98985 83789</span>
+        <span class="cta-dot"></span>
+        <span>Ridyham Global Solutions</span>
+      </div>
+    </div>
+
+    <div class="sticker-arrow">↓ Tap the Link Below ↓</div>
+  </div>
+</body>
+</html>
