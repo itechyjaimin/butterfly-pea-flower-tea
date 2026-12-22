@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none';">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Master Portal — Natural by Ridyham</title>
+  <link rel="icon" type="image/webp" href="assets/logo.webp">
+  <link rel="stylesheet" href="master.css">
+</head>
+<body>
+  <header class="master-header">
+    <div class="container header-row">
+      <a href="index.html" class="brand-lockup" aria-label="Back to product landing page">
+        <img src="assets/logo.webp" alt="Natural by Ridyham logo" width="36" height="36" draggable="false">
+        <span class="brand-label">
+          <strong>Natural by Ridyham</strong>
+          <small>Master Portal</small>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-outline">View Landing Page</a>
+        <button type="button" class="btn btn-danger hidden" id="logoutBtn">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container master-main">
+    <!-- Login Gate -->
+    <section class="card login-card" id="loginView" aria-labelledby="loginTitle">
+      <div class="login-brand">
+        <img src="assets/logo.webp" alt="Natural by Ridyham logo" width="58" height="58" draggable="false">
+        <span class="tag">Protected Area</span>
+      </div>
+      <h1 id="loginTitle">Master Login</h1>
+      <p class="muted">
+        Enter your owner passphrase to open the Butterfly Pea Flower Tea management panel.
+      </p>
+
+      <form id="loginForm" novalidate>
+        <label class="field">
+          <span>Passphrase</span>
+          <input
+            type="password"
+            id="passphraseInput"
+            autocomplete="current-password"
+            placeholder="Enter passphrase"
+            maxlength="64"
+            required
+          >
+        </label>
+        <button type="submit" class="btn btn-primary btn-block" id="loginSubmitBtn">Unlock Dashboard</button>
+        <p class="status-msg" id="loginStatus" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="security-note">
+        <strong>Static Hosting Security Notice:</strong> GitHub Pages has no backend server, so this JavaScript SHA-256 gate is a <em>client-side preview lock</em>—do not store passwords, private API keys, or customer data here. For true unbypassable login, place <strong>Cloudflare Access (Zero Trust)</strong> or <strong>Supabase / Netlify Auth</strong> in front of this page.
+      </div>
+    </section>
+
+    <!-- Authenticated Dashboard -->
+    <section class="hidden" id="dashboardView" aria-labelledby="dashTitle">
+      <div class="dash-head">
+        <div>
+          <span class="tag">Authenticated Session</span>
+          <h1 id="dashTitle">Butterfly Pea Flower Tea — Control Panel</h1>
+          <p class="muted">Quick tools and verified packaging details for your 100g plastic-free pouch.</p>
+        </div>
+        <span class="session-pill" id="sessionTimer">Session active</span>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <small>Net Weight</small>
+          <strong>100g</strong>
+          <span>Plastic-Free Pouch</span>
+        </article>
+        <article class="stat-card">
+          <small>Shelf Life</small>
+          <strong>18 Months</strong>
+          <span>From Date of Mfg.</span>
+        </article>
+        <article class="stat-card">
+          <small>FSSAI Lic. No.</small>
+          <strong class="mono">10725994000111</strong>
+          <span>Verified Packaging</span>
+        </article>
+        <article class="stat-card">
+          <small>Media Assets</small>
+          <strong>WebP</strong>
+          <span>Optimized Mockups &amp; Logo</span>
+        </article>
+      </div>
+
+      <div class="dash-grid">
+        <!-- Quick WhatsApp Order Link Builder -->
+        <article class="card">
+          <h2>WhatsApp Order Link Builder</h2>
+          <p class="muted">Generate a pre-filled WhatsApp enquiry or order confirmation link to share with customers.</p>
+
+          <form id="orderLinkForm" novalidate>
+            <div class="two-col">
+              <label class="field">
+                <span>Customer Name</span>
+                <input type="text" id="custName" placeholder="e.g. Priya Sharma" maxlength="80">
+              </label>
+              <label class="field">
+                <span>Pouches (100g)</span>
+                <input type="number" id="pouchQty" value="1" min="1" max="500">
+              </label>
+            </div>
+            <label class="field">
+              <span>Custom Note</span>
+              <textarea id="orderNote" rows="3" maxlength="300" placeholder="Optional delivery city or gift note"></textarea>
+            </label>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">Generate Link</button>
+              <a href="https://wa.me/919898583789" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="openWaBtn">Open WhatsApp</a>
+            </div>
+            <div class="generated-box hidden" id="generatedBox">
+              <input type="text" id="generatedUrl" readonly aria-label="Generated WhatsApp link">
+              <button type="button" class="btn btn-outline" id="copyUrlBtn">Copy</button>
+            </div>
+            <p class="status-msg" id="builderStatus" role="status" aria-live="polite"></p>
+          </form>
+        </article>
+
+        <!-- Product Quick Reference -->
+        <article class="card">
+          <h2>Brand &amp; Packaging Reference</h2>
+          <dl class="ref-list">
+            <div><dt>Brand</dt><dd>Natural by Ridyham (Certified Organic)</dd></div>
+            <div><dt>Packed &amp; Marketed By</dt><dd>Ridyham Global Solutions</dd></div>
+            <div><dt>Ingredients</dt><dd>100% Butterfly Pea Flower</dd></div>
+            <div><dt>Brewing Dose</dt><dd>1–2g in 120ml hot water/milk (5–6 min)</dd></div>
+            <div><dt>WhatsApp</dt><dd>+91 98985 83789</dd></div>
+            <div><dt>Emails</dt><dd>info@ridyhamglobalsolutions.com<br>ridyhamglobalsolutions@gmail.com</dd></div>
+            <div><dt>Website</dt><dd>www.ridyhamglobalsolutions.com</dd></div>
+          </dl>
+
+          <div class="hash-tip">
+            <strong>To change the login passphrase:</strong> Run this in PowerShell/Terminal and replace <code>PASS_HASH</code> inside <code>master.js</code>:
+            <code>python -c "import hashlib; print(hashlib.sha256(b'nbr-bpt-2026-v1:YOUR_NEW_PASS').hexdigest())"</code>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="master.js"></script>
+</body>
+</html>

@@ -3,14 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'self'; form-action 'self' https://wa.me; object-src 'none';">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Natural by Ridyham — Butterfly Pea Flower Tea (100g)</title>
   <meta name="description" content="Certified organic Butterfly Pea Flower Tea by Natural by Ridyham. 100% natural, soothing aroma, delicate taste, plastic-free 100g pouch. Enquire directly on WhatsApp.">
   <meta property="og:title" content="Natural by Ridyham — Butterfly Pea Flower Tea">
   <meta property="og:description" content="Premium quality certified organic herbal tea. Naturally calming, vibrant blue infusion, eco-conscious 100g pouch.">
-  <meta property="og:image" content="assets/front-mockup.jpg">
+  <meta property="og:image" content="assets/front-mockup.webp">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#2D3A8C">
-  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="icon" type="image/webp" href="assets/logo.webp">
 
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -22,7 +25,7 @@
   <header class="site-header" id="siteHeader">
     <div class="container nav-inner">
       <a href="#hero" class="brand-mark" aria-label="Natural by Ridyham Home">
-        <img src="assets/logo.png" alt="Natural by Ridyham logo" class="brand-logo" width="38" height="38">
+        <img src="assets/logo.webp" alt="Natural by Ridyham logo" class="brand-logo" width="38" height="38" draggable="false">
         <span class="brand-text">Natural by <strong>Ridyham</strong></span>
       </a>
 
@@ -60,7 +63,7 @@
         <div class="hero-copy">
           <div class="eyebrow-row reveal-up">
             <span class="brand-pill">
-              <img src="assets/logo.png" alt="" class="pill-logo" width="20" height="20" aria-hidden="true">
+              <img src="assets/logo.webp" alt="" class="pill-logo" width="20" height="20" aria-hidden="true" draggable="false">
               Natural by Ridyham
             </span>
             <span class="organic-tag">certified organic</span>
@@ -134,11 +137,12 @@
               >
                 <div class="pouch-face pouch-front">
                   <img
-                    src="assets/front-mockup.jpg"
+                    src="assets/front-mockup.webp"
                     alt="Natural by Ridyham Butterfly Pea Flower Tea 100g pouch front packaging mockup"
                     width="900"
                     height="1200"
                     decoding="async"
+                    draggable="false"
                   >
                   <div class="pouch-sheen" aria-hidden="true"></div>
                   <span class="face-label">Front</span>
@@ -146,11 +150,12 @@
 
                 <div class="pouch-face pouch-back">
                   <img
-                    src="assets/back-mockup.jpg"
+                    src="assets/back-mockup.webp"
                     alt="Natural by Ridyham Butterfly Pea Flower Tea 100g pouch back packaging mockup with nutrition and brewing instructions"
                     width="900"
                     height="1200"
                     decoding="async"
+                    draggable="false"
                   >
                   <div class="pouch-sheen" aria-hidden="true"></div>
                   <span class="face-label">Back</span>
@@ -452,12 +457,12 @@
 
             <label class="field">
               <span>Your Name</span>
-              <input type="text" id="senderName" name="name" placeholder="e.g. Aarav Patel" autocomplete="name" required>
+              <input type="text" id="senderName" name="name" placeholder="e.g. Aarav Patel" autocomplete="name" maxlength="80" required>
             </label>
 
             <label class="field">
               <span>Quantity / Message</span>
-              <textarea id="senderMessage" name="message" rows="4" placeholder="e.g. Hi, I'd like to order 2 pouches of 100g Butterfly Pea Flower Tea." required></textarea>
+              <textarea id="senderMessage" name="message" rows="4" placeholder="e.g. Hi, I'd like to order 2 pouches of 100g Butterfly Pea Flower Tea." maxlength="600" required></textarea>
             </label>
 
             <button type="submit" class="btn btn-primary btn-lg btn-block">
@@ -479,7 +484,7 @@
       <div class="footer-brand">
         <div class="footer-logo-row">
           <span class="footer-logo-badge">
-            <img src="assets/logo.png" alt="Natural by Ridyham logo" width="32" height="32">
+            <img src="assets/logo.webp" alt="Natural by Ridyham logo" width="32" height="32" draggable="false">
           </span>
           <strong>Natural by Ridyham</strong>
         </div>
@@ -489,6 +494,7 @@
         <a href="mailto:info@ridyhamglobalsolutions.com">Email</a>
         <a href="https://www.ridyhamglobalsolutions.com" target="_blank" rel="noopener noreferrer">Website</a>
         <a href="https://wa.me/919898583789" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="master.html">Master</a>
       </div>
       <div class="footer-legal">
         <span>Packed &amp; Marketed by Ridyham Global Solutions</span>

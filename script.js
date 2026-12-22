@@ -260,8 +260,15 @@
   });
 
   /* ----------------------------------------------------------
-     5. Quick WhatsApp Enquiry Form (No Backend)
+     5. Quick WhatsApp Enquiry Form (No Backend, Sanitized)
   ---------------------------------------------------------- */
+  const sanitizeInput = (value, maxLen) =>
+    String(value || "")
+      .replace(/[\u0000-\u001F\u007F]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, maxLen);
+
   const whatsappForm = document.getElementById("whatsappForm");
   const senderName = document.getElementById("senderName");
   const senderMessage = document.getElementById("senderMessage");
@@ -271,8 +278,8 @@
     whatsappForm.addEventListener("submit", (event) => {
       event.preventDefault();
 
-      const name = senderName.value.trim();
-      const message = senderMessage.value.trim();
+      const name = sanitizeInput(senderName.value, 80);
+      const message = sanitizeInput(senderMessage.value, 600);
 
       if (!name || !message) {
         if (formFeedback) {
@@ -292,4 +299,46 @@
       window.open(waUrl, "_blank", "noopener,noreferrer");
     });
   }
+
+  /* ----------------------------------------------------------
+     6. Copy / Paste / Right-Click Deterrents
+     (Allows typing/editing inside form inputs only)
+  ---------------------------------------------------------- */
+  const isFormField = (target) =>
+    target instanceof HTMLElement &&
+    (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable);
+
+  document.addEventListener("contextmenu", (event) => {
+    if (!isFormField(event.target)) event.preventDefault();
+  });
+
+  ["copy", "cut", "dragstart"].forEach((evtName) => {
+    document.addEventListener(evtName, (event) => {
+      if (!isFormField(event.target)) event.preventDefault();
+    });
+  });
+
+  document.addEventListener("keydown", (event) => {
+    const key = event.key.toLowerCase();
+    const ctrlOrMeta = event.ctrlKey || event.metaKey;
+
+    if (event.key === "F12") {
+      event.preventDefault();
+      return;
+    }
+
+    if (ctrlOrMeta && event.shiftKey && ["i", "j", "c"].includes(key)) {
+      event.preventDefault();
+      return;
+    }
+
+    if (ctrlOrMeta && ["u", "s", "p"].includes(key)) {
+      event.preventDefault();
+      return;
+    }
+
+    if (ctrlOrMeta && ["c", "x", "a"].includes(key) && !isFormField(event.target)) {
+      event.preventDefault();
+    }
+  });
 })();
