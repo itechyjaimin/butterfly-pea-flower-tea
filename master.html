@@ -71,8 +71,9 @@
         <div class="studio-actions">
           <span class="session-pill" id="sessionTimer">Session active</span>
           <button type="button" class="btn btn-outline" id="resetBtn">Reset Defaults</button>
-          <button type="button" class="btn btn-outline" id="exportBtn">Export site-config.json</button>
-          <button type="button" class="btn btn-primary" id="saveBtn">Save Preview</button>
+          <button type="button" class="btn btn-outline" id="exportBtn">Export JSON</button>
+          <button type="button" class="btn btn-outline" id="saveBtn">Save Preview</button>
+          <button type="button" class="btn btn-primary" id="publishLiveBtn">Publish Live (Cloudflare)</button>
         </div>
       </div>
 
@@ -269,8 +270,13 @@
               <div class="enquiry-list" id="enquiryList" aria-live="polite"></div>
 
               <div class="publish-box">
-                <strong>Static Hosting Note:</strong> Entries shown here are saved locally in this browser when someone clicks <em>Send on WhatsApp</em>. To collect enquiries from <strong>all visitors worldwide</strong> into one central inbox or Google Sheet, connect a free service like <strong>Formspree</strong>, <strong>Web3Forms</strong>, or <strong>Google Apps Script</strong>.
+                <strong>Cloudflare KV Live Binding:</strong> Enquiries load automatically from <code>/api/enquiries</code> when deployed on Cloudflare Pages with a <code>SITE_DATA</code> KV binding (and fall back to local browser storage when previewing offline).
               </div>
+
+              <label class="field" style="margin-top: 0.9rem;">
+                <span>Cloudflare Admin Token <small style="font-weight: 500; color: var(--muted);">(optional, if <code>ADMIN_TOKEN</code> env var is set)</small></span>
+                <input type="password" id="adminTokenInput" autocomplete="off" placeholder="Optional API token for Publish/Enquiries">
+              </label>
             </div>
           </form>
         </aside>

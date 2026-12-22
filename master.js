@@ -11,6 +11,7 @@
   const ATTEMPT_KEY = "nbr_master_attempts_v1";
   const CONFIG_KEY = "nbr_site_config_v1";
   const ENQUIRIES_KEY = "nbr_enquiries_v1";
+  const TOKEN_KEY = "nbr_admin_token_v1";
   const SESSION_TTL_MS = 30 * 60 * 1000;
   const MAX_ATTEMPTS = 5;
   const LOCKOUT_MS = 2 * 60 * 1000;
@@ -62,9 +63,11 @@
   const previewFrame = document.getElementById("previewFrame");
   const iframeWrap = document.getElementById("iframeWrap");
   const saveBtn = document.getElementById("saveBtn");
+  const publishLiveBtn = document.getElementById("publishLiveBtn");
   const exportBtn = document.getElementById("exportBtn");
   const resetBtn = document.getElementById("resetBtn");
   const refreshPreviewBtn = document.getElementById("refreshPreviewBtn");
+  const adminTokenInput = document.getElementById("adminTokenInput");
   const enquiryList = document.getElementById("enquiryList");
   const enquiryCountBadge = document.getElementById("enquiryCountBadge");
   const refreshEnquiriesBtn = document.getElementById("refreshEnquiriesBtn");
@@ -167,6 +170,26 @@
     }
   }
 
+  const getAdminHeaders = () => {
+    const token = (adminTokenInput && adminTokenInput.value.trim()) || sessionStorage.getItem(TOKEN_KEY) || "";
+    return token ? { "X-Admin-Token": token } : {};
+  };
+
+  if (adminTokenInput) {
+    try {
+      adminTokenInput.value = sessionStorage.getItem(TOKEN_KEY) || "";
+    } catch {
+      /* ignore */
+    }
+    adminTokenInput.addEventListener("input", () => {
+      try {
+        sessionStorage.setItem(TOKEN_KEY, adminTokenInput.value.trim());
+      } catch {
+        /* ignore */
+      }
+    });
+  }
+
   async function loadConfig() {
     try {
       const res = await fetch("site-config.json", { cache: "no-store" });
@@ -176,6 +199,18 @@
       }
     } catch {
       baseConfig = { ...DEFAULT_CONFIG };
+    }
+
+    try {
+      const cloudRes = await fetch("/api/config", { cache: "no-store" });
+      if (cloudRes.ok) {
+        const cloudData = await cloudRes.json();
+        if (cloudData && cloudData.config && typeof cloudData.config === "object") {
+          baseConfig = { ...baseConfig, ...cloudData.config };
+        }
+      }
+    } catch {
+      /* running locally without Cloudflare Pages Functions */
     }
 
     let local = null;
@@ -212,8 +247,27 @@
     }
   }
 
-  function renderEnquiries() {
-    const items = readEnquiries();
+  async function fetchCloudEnquiries() {
+    try {
+      const res = await fetch("/api/enquiries", {
+        cache: "no-store",
+        headers: getAdminHeaders()
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.source === "kv" && Array.isArray(data.items)) {
+          return data.items;
+        }
+      }
+    } catch {
+      /* fall back to localStorage */
+    }
+    return null;
+  }
+
+  async function renderEnquiries() {
+    const cloudItems = await fetchCloudEnquiries();
+    const items = cloudItems !== null ? cloudItems : readEnquiries();
     if (enquiryCountBadge) enquiryCountBadge.textContent = String(items.length);
     if (!enquiryList) return;
 
@@ -277,8 +331,9 @@
   }
 
   if (exportCsvBtn) {
-    exportCsvBtn.addEventListener("click", () => {
-      const items = readEnquiries();
+    exportCsvBtn.addEventListener("click", async () => {
+      const cloudItems = await fetchCloudEnquiries();
+      const items = cloudItems !== null ? cloudItems : readEnquiries();
       if (items.length === 0) {
         setStatus(studioStatus, "No enquiries to export yet.", "error");
         return;
@@ -301,15 +356,66 @@
   }
 
   if (clearEnquiriesBtn) {
-    clearEnquiriesBtn.addEventListener("click", () => {
-      if (!readEnquiries().length) return;
+    clearEnquiriesBtn.addEventListener("click", async () => {
       try {
         localStorage.removeItem(ENQUIRIES_KEY);
       } catch {
         /* ignore */
       }
-      renderEnquiries();
-      setStatus(studioStatus, "Cleared saved enquiries in this browser.", "ok");
+      try {
+        await fetch("/api/enquiries", {
+          method: "DELETE",
+          headers: getAdminHeaders()
+        });
+      } catch {
+        /* ignore when running locally */
+      }
+      await renderEnquiries();
+      setStatus(studioStatus, "Cleared saved enquiries.", "ok");
+    });
+  }
+
+  /* Publish Live to Cloudflare KV */
+  if (publishLiveBtn) {
+    publishLiveBtn.addEventListener("click", async () => {
+      setStatus(studioStatus, "Publishing changes live to Cloudflare…");
+      try {
+        const res = await fetch("/api/config", {
+          method: "PUT",
+          headers: {
+            "content-type": "application/json",
+            ...getAdminHeaders()
+          },
+          body: JSON.stringify(draftConfig)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          setStatus(
+            studioStatus,
+            data.error || "Could not publish live. Check your Cloudflare KV binding (SITE_DATA) and Admin Token.",
+            "error"
+          );
+          return;
+        }
+        try {
+          localStorage.removeItem(CONFIG_KEY);
+        } catch {
+          /* ignore */
+        }
+        baseConfig = { ...draftConfig };
+        pushLivePreview();
+        setStatus(
+          studioStatus,
+          "Published live! Every visitor worldwide will now see your updated page.",
+          "ok"
+        );
+      } catch {
+        setStatus(
+          studioStatus,
+          "Cloudflare API (/api/config) is not reachable locally. Deploy to Cloudflare Pages with SITE_DATA KV binding, or use Export JSON.",
+          "error"
+        );
+      }
     });
   }
 

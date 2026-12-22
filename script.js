@@ -285,6 +285,19 @@
     } catch {
       /* ignore storage errors */
     }
+
+    try {
+      fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(entry),
+        keepalive: true
+      }).catch(() => {
+        /* local preview without Cloudflare KV—already stored locally */
+      });
+    } catch {
+      /* ignore */
+    }
   };
 
   if (whatsappForm && senderName && senderMessage) {

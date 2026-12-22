@@ -160,8 +160,24 @@
       /* file:// preview or offline—fall back gracefully */
     }
 
+    let cloudConfig = {};
+    try {
+      const apiRes = await fetch("/api/config", { cache: "no-store" });
+      if (apiRes.ok) {
+        const data = await apiRes.json();
+        if (data && data.config && typeof data.config === "object") {
+          cloudConfig = data.config;
+        }
+      }
+    } catch {
+      /* local preview without Cloudflare Pages Functions—use file/localStorage */
+    }
+
     const override = loadLocalOverride();
-    const merged = override ? { ...baseConfig, ...override } : baseConfig;
+    const merged = override
+      ? { ...baseConfig, ...cloudConfig, ...override }
+      : { ...baseConfig, ...cloudConfig };
+
     if (Object.keys(merged).length > 0) {
       applyConfig(merged);
     }
