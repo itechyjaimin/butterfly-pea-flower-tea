@@ -1,0 +1,1580 @@
+/* ==========================================================
+   Natural by Ridyham — Butterfly Pea Flower Tea
+   Modern Botanical 3D Single-Page Landing Styles
+   ========================================================== */
+
+:root {
+  --royal: #2D3A8C;
+  --royal-deep: #1E2868;
+  --royal-soft: #4856A8;
+  --lavender: #E6E4F2;
+  --lavender-mist: #F3F2FA;
+  --white: #FFFFFF;
+  --ink: #1F2430;
+  --ink-muted: #4E5568;
+  --organic-earth: #8B4A32;
+  --wa-green: #1F8F54;
+  --wa-green-hover: #187544;
+
+  --border-soft: rgba(45, 58, 140, 0.14);
+  --shadow-card: 0 20px 50px -24px rgba(45, 58, 140, 0.25);
+  --shadow-soft: 0 12px 30px -18px rgba(31, 36, 48, 0.2);
+
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-pill: 999px;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  /* Live 3D tilt variables updated by JS */
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --sheen-x: 50%;
+  --sheen-y: 30%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(230, 228, 242, 0.9) 0%, transparent 45%),
+    radial-gradient(circle at 88% 18%, rgba(230, 228, 242, 0.72) 0%, transparent 42%),
+    var(--white);
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+.container {
+  width: min(1160px, calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.icon-sm {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+/* ==========================================================
+   Ambient Floating Botanical Petals
+   ========================================================== */
+.ambient-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  bottom: -40px;
+  width: var(--size, 14px);
+  height: calc(var(--size, 14px) * 1.4);
+  border-radius: 75% 15% 75% 15%;
+  background: linear-gradient(145deg, rgba(45, 58, 140, 0.2), rgba(145, 138, 204, 0.26));
+  opacity: 0;
+  animation: petalFloat var(--dur, 18s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+  filter: blur(var(--blur, 0px));
+}
+
+@keyframes petalFloat {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.85);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--max-opacity, 0.55);
+  }
+  85% {
+    opacity: var(--max-opacity, 0.45);
+  }
+  100% {
+    transform: translate3d(var(--drift, 60px), -110vh, 0) rotate(var(--spin, 260deg)) scale(1.08);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================
+   Header / Navigation
+   ========================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.72);
+  border-bottom: 1px solid rgba(45, 58, 140, 0.08);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.site-header.scrolled {
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 30px -20px rgba(45, 58, 140, 0.25);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 70px;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.98rem;
+  color: var(--royal);
+  letter-spacing: 0.01em;
+}
+
+.brand-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--royal), #7B74C4);
+  box-shadow: 0 0 0 4px rgba(230, 228, 242, 0.9);
+}
+
+.brand-text strong {
+  font-weight: 700;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.7rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.nav-links a {
+  position: relative;
+  padding-block: 0.25rem;
+  transition: color 0.2s ease;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--royal);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--royal);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  transform: scaleX(1);
+}
+
+/* ==========================================================
+   Buttons
+   ========================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:focus-visible {
+  outline: 3px solid rgba(45, 58, 140, 0.35);
+  outline-offset: 3px;
+}
+
+.btn-sm {
+  padding: 0.52rem 1rem;
+  font-size: 0.86rem;
+}
+
+.btn-lg {
+  padding: 0.92rem 1.55rem;
+  font-size: 0.96rem;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-primary {
+  background: var(--royal);
+  color: var(--white);
+  box-shadow: 0 12px 26px -12px rgba(45, 58, 140, 0.65);
+}
+
+.btn-primary:hover {
+  background: var(--royal-deep);
+  box-shadow: 0 16px 32px -12px rgba(45, 58, 140, 0.72);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--royal);
+  border-color: rgba(45, 58, 140, 0.24);
+  box-shadow: var(--shadow-soft);
+}
+
+.btn-secondary:hover {
+  background: var(--lavender-mist);
+  border-color: var(--royal);
+}
+
+/* ==========================================================
+   Hero Section & 3D Interactive Pouch
+   ========================================================== */
+.hero {
+  position: relative;
+  z-index: 1;
+  padding: clamp(2.8rem, 6vw, 5rem) 0 clamp(4rem, 7vw, 6.2rem);
+  overflow: hidden;
+}
+
+.hero-bg-wash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  will-change: transform;
+}
+
+.wash-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(68px);
+  opacity: 0.75;
+}
+
+.blob-1 {
+  width: 460px;
+  height: 460px;
+  top: -120px;
+  right: -80px;
+  background: radial-gradient(circle, rgba(164, 158, 219, 0.52), rgba(230, 228, 242, 0));
+}
+
+.blob-2 {
+  width: 380px;
+  height: 380px;
+  bottom: -110px;
+  left: -100px;
+  background: radial-gradient(circle, rgba(45, 58, 140, 0.18), rgba(230, 228, 242, 0));
+}
+
+.blob-3 {
+  width: 300px;
+  height: 300px;
+  top: 28%;
+  left: 44%;
+  background: radial-gradient(circle, rgba(230, 228, 242, 0.9), transparent 70%);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: clamp(2.4rem, 5vw, 4.5rem);
+}
+
+.eyebrow-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.15rem;
+}
+
+.brand-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.34rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: var(--lavender);
+  color: var(--royal);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.organic-tag {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.18rem;
+  color: var(--organic-earth);
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.9rem, 6vw, 4.85rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  color: var(--royal);
+}
+
+.title-accent {
+  color: var(--ink);
+  position: relative;
+  display: inline-block;
+}
+
+.title-accent::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -6px;
+  bottom: 0.06em;
+  height: 0.28em;
+  background: var(--lavender);
+  border-radius: 999px;
+  z-index: -1;
+}
+
+.hero-subtitle {
+  margin: 1.15rem 0 0.7rem;
+  font-size: clamp(1.04rem, 1.8vw, 1.2rem);
+  font-weight: 600;
+  color: var(--royal-soft);
+}
+
+.hero-intro {
+  margin: 0;
+  max-width: 52ch;
+  color: var(--ink-muted);
+  font-size: 1rem;
+}
+
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.45rem;
+}
+
+.mini-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border-soft);
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--royal);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 2rem;
+}
+
+/* 3D Pouch Stage */
+.hero-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.15rem;
+}
+
+.stage-halo {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  width: min(440px, 86vw);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(230, 228, 242, 0.95) 0%, rgba(230, 228, 242, 0.35) 54%, transparent 72%);
+  z-index: -1;
+}
+
+.stage-ring {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  border-radius: 50%;
+  border: 1px dashed rgba(45, 58, 140, 0.18);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.ring-outer {
+  width: min(470px, 90vw);
+  aspect-ratio: 1;
+  animation: slowSpin 42s linear infinite;
+}
+
+.ring-inner {
+  width: min(370px, 72vw);
+  aspect-ratio: 1;
+  border-style: solid;
+  border-color: rgba(45, 58, 140, 0.08);
+}
+
+@keyframes slowSpin {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.pouch-perspective {
+  position: relative;
+  width: min(360px, 84vw);
+  aspect-ratio: 3 / 4;
+  perspective: 1400px;
+  cursor: pointer;
+}
+
+.pouch-float {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: gentleFloat 5.6s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0);
+  }
+}
+
+.pouch-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 26px;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.pouch-card.is-tilting {
+  transition: transform 0.12s ease-out;
+}
+
+.pouch-card.is-flipped {
+  transform: rotateX(var(--tilt-x)) rotateY(calc(180deg + var(--tilt-y)));
+}
+
+.pouch-card:focus-visible {
+  outline: 3px solid var(--royal);
+  outline-offset: 8px;
+}
+
+.pouch-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 26px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: #ECEAE6;
+  border: 1px solid rgba(45, 58, 140, 0.14);
+  box-shadow:
+    0 28px 60px -24px rgba(45, 58, 140, 0.34),
+    0 8px 20px -10px rgba(31, 36, 48, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.pouch-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.pouch-back {
+  transform: rotateY(180deg);
+}
+
+.pouch-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--sheen-x) var(--sheen-y),
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.06) 28%,
+    transparent 62%
+  );
+  mix-blend-mode: soft-light;
+  opacity: 0.9;
+}
+
+.face-label {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 0.26rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--royal);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 12px rgba(45, 58, 140, 0.12);
+}
+
+.pouch-shadow {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: -26px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(45, 58, 140, 0.28) 0%, transparent 72%);
+  filter: blur(6px);
+  pointer-events: none;
+  animation: shadowPulse 5.6s ease-in-out infinite;
+}
+
+@keyframes shadowPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(0.86);
+    opacity: 0.48;
+  }
+}
+
+.flip-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 1.4rem;
+}
+
+.segmented-toggle {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--lavender);
+  border: 1px solid var(--border-soft);
+}
+
+.toggle-btn {
+  border: 0;
+  background: transparent;
+  color: var(--royal);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 0.46rem 0.95rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.toggle-btn.is-active {
+  background: var(--royal);
+  color: var(--white);
+  box-shadow: 0 6px 16px -8px rgba(45, 58, 140, 0.65);
+}
+
+.flip-hint-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.54rem 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-soft);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--royal);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.flip-hint-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--royal);
+  background: var(--lavender-mist);
+}
+
+.interaction-caption {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+/* ==========================================================
+   Shared Section Layout
+   ========================================================== */
+.section {
+  position: relative;
+  z-index: 1;
+  padding: clamp(3.6rem, 7vw, 5.8rem) 0;
+}
+
+.section-head {
+  text-align: center;
+  max-width: 660px;
+  margin: 0 auto clamp(2.2rem, 4vw, 3.2rem);
+}
+
+.section-kicker {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  padding: 0.28rem 0.8rem;
+  border-radius: var(--radius-pill);
+  background: var(--lavender);
+  color: var(--royal);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+  line-height: 1.1;
+  color: var(--royal);
+}
+
+.section-desc {
+  margin: 0.8rem auto 0;
+  color: var(--ink-muted);
+  font-size: 1rem;
+}
+
+/* ==========================================================
+   2. Feature Cards (Product Pros)
+   ========================================================== */
+.benefits-section {
+  background: linear-gradient(180deg, rgba(230, 228, 242, 0.25) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+  perspective: 1100px;
+}
+
+.feature-card {
+  position: relative;
+  padding: 1.75rem 1.65rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.feature-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(145deg, rgba(230, 228, 242, 0.48), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(45, 58, 140, 0.3);
+  box-shadow: var(--shadow-card);
+}
+
+.feature-card:hover::before {
+  opacity: 1;
+}
+
+.feature-icon {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(140deg, var(--royal), #4C5BB0);
+  color: var(--white);
+  margin-bottom: 1.15rem;
+  box-shadow: 0 10px 22px -12px rgba(45, 58, 140, 0.7);
+}
+
+.feature-icon svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+.feature-card h3 {
+  position: relative;
+  margin: 0 0 0.45rem;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.feature-card p {
+  position: relative;
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================
+   3. Interactive 5-Step Brewing Timeline
+   ========================================================== */
+.brew-section {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(230, 228, 242, 0.42) 50%, rgba(255, 255, 255, 0) 100%);
+}
+
+.brew-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: clamp(1.8rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.timeline-track {
+  position: absolute;
+  top: 26px;
+  bottom: 26px;
+  left: 25px;
+  width: 3px;
+  background: rgba(45, 58, 140, 0.14);
+  border-radius: 99px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.timeline-progress {
+  width: 100%;
+  height: 20%;
+  background: linear-gradient(180deg, var(--royal), #7B74C4);
+  border-radius: 99px;
+  transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.timeline-step {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.05rem;
+  width: 100%;
+  text-align: left;
+  padding: 1.05rem 1.2rem 1.05rem 0.5rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.timeline-step:hover {
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.timeline-step.is-active {
+  background: var(--white);
+  border-color: rgba(45, 58, 140, 0.22);
+  box-shadow: var(--shadow-card);
+  transform: translateX(4px);
+}
+
+.step-num {
+  position: relative;
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--lavender);
+  color: var(--royal);
+  font-weight: 700;
+  font-size: 0.98rem;
+  border: 2px solid var(--white);
+  box-shadow: 0 4px 12px rgba(45, 58, 140, 0.14);
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.timeline-step.is-active .step-num,
+.timeline-step.is-complete .step-num {
+  background: var(--royal);
+  color: var(--white);
+}
+
+.timeline-step.is-active .step-num {
+  transform: scale(1.08);
+}
+
+.step-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.step-content strong {
+  font-size: 1.02rem;
+  color: var(--ink);
+}
+
+.step-content span {
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+/* Interactive Infusion Cup Preview */
+.infusion-card {
+  position: sticky;
+  top: 94px;
+  padding: 2rem 1.75rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.92), rgba(230, 228, 242, 0.62));
+  border: 1px solid rgba(45, 58, 140, 0.16);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(12px);
+  text-align: center;
+}
+
+.infusion-visual {
+  position: relative;
+  width: 156px;
+  height: 132px;
+  margin: 0.4rem auto 1.4rem;
+}
+
+.cup-vessel {
+  position: relative;
+  width: 128px;
+  height: 108px;
+  margin: 0 auto;
+  border-radius: 10px 10px 58px 58px;
+  border: 4px solid rgba(45, 58, 140, 0.28);
+  background: rgba(255, 255, 255, 0.72);
+  overflow: hidden;
+  box-shadow: inset 0 8px 18px rgba(45, 58, 140, 0.08);
+}
+
+.cup-liquid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 16%;
+  background: linear-gradient(180deg, rgba(210, 220, 245, 0.65), rgba(180, 196, 240, 0.85));
+  transition: height 0.6s cubic-bezier(0.22, 1, 0.36, 1), background 0.7s ease;
+}
+
+.cup-handle {
+  position: absolute;
+  right: 0;
+  top: 22px;
+  width: 30px;
+  height: 46px;
+  border: 4px solid rgba(45, 58, 140, 0.28);
+  border-left: 0;
+  border-radius: 0 22px 22px 0;
+}
+
+.cup-steam {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+}
+
+.cup-steam span {
+  width: 4px;
+  height: 22px;
+  border-radius: 99px;
+  background: rgba(45, 58, 140, 0.16);
+  animation: steamRise 2.4s ease-in-out infinite;
+}
+
+.cup-steam span:nth-child(2) {
+  animation-delay: 0.4s;
+  height: 28px;
+}
+
+.cup-steam span:nth-child(3) {
+  animation-delay: 0.8s;
+}
+
+@keyframes steamRise {
+  0%, 100% {
+    transform: translateY(4px);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translateY(-6px);
+    opacity: 0.55;
+  }
+}
+
+.infusion-step-label {
+  display: inline-block;
+  padding: 0.22rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background: var(--royal);
+  color: var(--white);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.infusion-meta h3 {
+  margin: 0.65rem 0 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  color: var(--royal);
+}
+
+.infusion-meta p {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--ink-muted);
+}
+
+.infusion-chips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-top: 1.4rem;
+}
+
+.infusion-chips span {
+  padding: 0.58rem 0.4rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--border-soft);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.infusion-chips strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--royal);
+}
+
+/* ==========================================================
+   4. Glassmorphism Product Info & Nutrition Card
+   ========================================================== */
+.glass-specs-card {
+  display: grid;
+  grid-template-columns: 1.15fr auto 0.85fr;
+  gap: clamp(1.6rem, 4vw, 3rem);
+  padding: clamp(1.8rem, 4vw, 2.8rem);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.76), rgba(230, 228, 242, 0.54));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(45, 58, 140, 0.16);
+  box-shadow: var(--shadow-card);
+}
+
+.specs-heading {
+  margin: 0 0 1.2rem;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  color: var(--royal);
+}
+
+.heading-note {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.specs-list {
+  margin: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.spec-row {
+  display: grid;
+  grid-template-columns: minmax(130px, 0.9fr) 1.3fr;
+  gap: 0.8rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(45, 58, 140, 0.1);
+}
+
+.spec-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.spec-row dt {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--royal-soft);
+}
+
+.spec-row dd {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.mono-num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.specs-divider {
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(45, 58, 140, 0.2), transparent);
+}
+
+.nutrition-table {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid rgba(45, 58, 140, 0.16);
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.nutrition-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.78rem 1.05rem;
+  border-bottom: 1px solid rgba(45, 58, 140, 0.08);
+  font-size: 0.93rem;
+}
+
+.nutrition-row:last-child {
+  border-bottom: 0;
+}
+
+.nutrition-header {
+  background: var(--royal);
+  color: var(--white);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.badge-value {
+  padding: 0.18rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: var(--lavender);
+  color: var(--royal);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.badge-value.nil {
+  background: rgba(31, 36, 48, 0.08);
+  color: var(--ink);
+}
+
+.specs-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin-top: 1.2rem;
+  padding: 0.85rem 0.95rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.66);
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.specs-note svg {
+  color: var(--royal);
+  margin-top: 2px;
+}
+
+/* ==========================================================
+   5. Enquiry / Direct Message Section
+   ========================================================== */
+.enquiry-section {
+  padding-bottom: clamp(4.5rem, 8vw, 6.5rem);
+}
+
+.enquiry-grid {
+  display: grid;
+  grid-template-columns: 1fr 0.95fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.enquiry-copy .section-title,
+.enquiry-copy .section-desc {
+  text-align: left;
+  margin-left: 0;
+}
+
+.contact-links {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1.8rem;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  padding: 0.95rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(45, 58, 140, 0.3);
+  box-shadow: var(--shadow-card);
+}
+
+.contact-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--white);
+}
+
+.contact-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+.contact-icon.wa {
+  background: var(--wa-green);
+}
+
+.contact-icon.mail {
+  background: var(--royal);
+}
+
+.contact-icon.web {
+  background: var(--royal-soft);
+}
+
+.contact-card small {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.contact-card strong {
+  display: block;
+  font-size: 0.96rem;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.sub-email {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  word-break: break-word;
+}
+
+/* Quick Form */
+.enquiry-form {
+  padding: clamp(1.7rem, 3.5vw, 2.3rem);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-card);
+}
+
+.enquiry-form h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  color: var(--royal);
+}
+
+.form-sub {
+  margin: 0.3rem 0 1.4rem;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.1rem;
+}
+
+.field span {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--royal);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 0.8rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid rgba(45, 58, 140, 0.2);
+  background: var(--lavender-mist);
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--ink);
+  resize: vertical;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  background: var(--white);
+  border-color: var(--royal);
+  box-shadow: 0 0 0 4px rgba(45, 58, 140, 0.12);
+}
+
+.form-feedback {
+  min-height: 1.3em;
+  margin: 0.75rem 0 0;
+  font-size: 0.86rem;
+  text-align: center;
+  color: var(--royal);
+}
+
+/* ==========================================================
+   Footer
+   ========================================================== */
+.site-footer {
+  position: relative;
+  z-index: 1;
+  background: var(--royal-deep);
+  color: rgba(255, 255, 255, 0.86);
+  padding: 2.2rem 0;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+}
+
+.footer-brand strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--white);
+}
+
+.footer-brand span {
+  font-size: 0.84rem;
+  color: rgba(230, 228, 242, 0.8);
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.3rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.footer-links a:hover {
+  color: var(--white);
+  text-decoration: underline;
+}
+
+.footer-legal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 0.8rem;
+  color: rgba(230, 228, 242, 0.72);
+}
+
+/* ==========================================================
+   Floating WhatsApp Button
+   ========================================================== */
+.floating-wa {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.15rem;
+  border-radius: var(--radius-pill);
+  background: var(--wa-green);
+  color: var(--white);
+  font-size: 0.9rem;
+  font-weight: 700;
+  box-shadow: 0 14px 32px -10px rgba(31, 143, 84, 0.65);
+  transition: transform 0.24s ease, background 0.24s ease, box-shadow 0.24s ease;
+}
+
+.floating-wa svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+.floating-wa:hover {
+  background: var(--wa-green-hover);
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 18px 36px -10px rgba(31, 143, 84, 0.78);
+}
+
+/* ==========================================================
+   Scroll Reveal Animations (Fade, Lift, 3D Tilt-In)
+   ========================================================== */
+.reveal-up,
+.reveal-tilt {
+  opacity: 0;
+  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal-up {
+  transform: translate3d(0, 26px, 0);
+}
+
+.reveal-tilt {
+  transform: perspective(1000px) translate3d(0, 32px, 0) rotateX(9deg);
+  transform-origin: center bottom;
+}
+
+.reveal-up.is-visible,
+.reveal-tilt.is-visible {
+  opacity: 1;
+  transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0deg);
+}
+
+/* ==========================================================
+   Responsive Breakpoints
+   ========================================================== */
+@media (max-width: 980px) {
+  .hero-grid,
+  .brew-layout,
+  .enquiry-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-copy {
+    text-align: center;
+  }
+
+  .eyebrow-row,
+  .hero-badges,
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-intro {
+    margin-inline: auto;
+  }
+
+  .benefits-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .glass-specs-card {
+    grid-template-columns: 1fr;
+  }
+
+  .specs-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(45, 58, 140, 0.2), transparent);
+  }
+
+  .infusion-card {
+    position: static;
+  }
+
+  .enquiry-copy .section-title,
+  .enquiry-copy .section-desc {
+    text-align: center;
+    margin-inline: auto;
+  }
+
+  .footer-inner,
+  .footer-legal {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 680px) {
+  .nav-links {
+    display: none;
+  }
+
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .spec-row {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .floating-wa-label {
+    display: none;
+  }
+
+  .floating-wa {
+    padding: 0.92rem;
+    right: 16px;
+    bottom: 16px;
+  }
+}
+
+/* ==========================================================
+   Reduced Motion Preference
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .pouch-float,
+  .pouch-shadow,
+  .ring-outer,
+  .petal,
+  .cup-steam span {
+    animation: none !important;
+  }
+
+  .petal {
+    display: none;
+  }
+
+  .reveal-up,
+  .reveal-tilt {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .pouch-card,
+  .timeline-progress,
+  .cup-liquid,
+  .btn,
+  .feature-card,
+  .contact-card {
+    transition-duration: 0.01ms !important;
+  }
+}
