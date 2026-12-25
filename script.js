@@ -385,4 +385,41 @@
       event.preventDefault();
     }
   });
+
+  /* ----------------------------------------------------------
+     7. View-Only Brochure Fullscreen Modal
+  ---------------------------------------------------------- */
+  const brochureModal = document.getElementById("brochureModal");
+  const brochureModalFrame = document.getElementById("brochureModalFrame");
+  const openBrochureModalBtn = document.getElementById("openBrochureModalBtn");
+  const closeBrochureModalBtn = document.getElementById("closeBrochureModalBtn");
+  const brochureModalBackdrop = document.getElementById("brochureModalBackdrop");
+  const brochureShield = document.querySelector(".brochure-shield");
+
+  const openBrochure = () => {
+    if (!brochureModal) return;
+    if (brochureModalFrame && !brochureModalFrame.getAttribute("src")) {
+      brochureModalFrame.setAttribute("src", brochureModalFrame.dataset.src || "assets/brochure.pdf#toolbar=0&navpanes=0&scrollbar=0&view=FitH");
+    }
+    brochureModal.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+    if (closeBrochureModalBtn) closeBrochureModalBtn.focus();
+  };
+
+  const closeBrochure = () => {
+    if (!brochureModal) return;
+    brochureModal.classList.add("hidden");
+    document.body.style.overflow = "";
+  };
+
+  if (openBrochureModalBtn) openBrochureModalBtn.addEventListener("click", openBrochure);
+  if (brochureShield) brochureShield.addEventListener("click", openBrochure);
+  if (closeBrochureModalBtn) closeBrochureModalBtn.addEventListener("click", closeBrochure);
+  if (brochureModalBackdrop) brochureModalBackdrop.addEventListener("click", closeBrochure);
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && brochureModal && !brochureModal.classList.contains("hidden")) {
+      closeBrochure();
+    }
+  });
 })();

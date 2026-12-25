@@ -1252,6 +1252,160 @@ button {
 }
 
 /* ==========================================================
+   4.5 View-Only Product Brochure Section & Fullscreen Modal
+   ========================================================== */
+.brochure-section {
+  background: linear-gradient(180deg, rgba(230, 228, 242, 0.22) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.brochure-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(45, 58, 140, 0.16);
+  box-shadow: var(--shadow-card);
+}
+
+.brochure-viewer-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.414 / 1;
+  background: #F4F3F9;
+  overflow: hidden;
+}
+
+.brochure-frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.brochure-shield {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  cursor: zoom-in;
+  z-index: 2;
+}
+
+.brochure-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.45rem;
+  border-top: 1px solid rgba(45, 58, 140, 0.1);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.brochure-meta strong {
+  display: block;
+  font-size: 0.98rem;
+  color: var(--royal);
+}
+
+.brochure-meta span {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+/* Fullscreen View-Only Modal */
+.brochure-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.brochure-modal.hidden {
+  display: none;
+}
+
+.brochure-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 23, 46, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+.brochure-modal-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(1180px, 100%);
+  height: min(88vh, 840px);
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--white);
+  box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.55);
+}
+
+.brochure-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.2rem;
+  background: var(--royal);
+  color: var(--white);
+}
+
+.brochure-modal-head strong {
+  display: block;
+  font-size: 0.98rem;
+}
+
+.brochure-modal-head small {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  margin-top: 0.15rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.brochure-close-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--white);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.2s ease;
+}
+
+.brochure-close-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.brochure-modal-body {
+  flex: 1;
+  background: #ECEAF4;
+}
+
+.brochure-modal-body iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* ==========================================================
    5. Enquiry / Direct Message Section
    ========================================================== */
 .enquiry-section {

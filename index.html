@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'self'; form-action 'self' https://wa.me; object-src 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; frame-src 'self'; base-uri 'self'; form-action 'self' https://wa.me; object-src 'none';">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Natural by Ridyham — Butterfly Pea Flower Tea (100g)</title>
@@ -33,6 +33,7 @@
         <a href="#benefits">Benefits</a>
         <a href="#brew">How to Brew</a>
         <a href="#specs">Product Info</a>
+        <a href="#brochure">Brochure</a>
         <a href="#enquiry">Enquire</a>
       </nav>
 
@@ -406,6 +407,44 @@
       </div>
     </section>
 
+    <!-- 4.5 VIEW-ONLY PRODUCT BROCHURE -->
+    <section class="section brochure-section" id="brochure">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <span class="section-kicker">Official Flyer</span>
+          <h2 class="section-title">Product Brochure</h2>
+          <p class="section-desc">
+            Explore our pack sizes (100g, 200g, 500g &amp; tea bags), brewing guide, and wellness highlights — view-only preview.
+          </p>
+        </div>
+
+        <div class="brochure-card reveal-tilt">
+          <div class="brochure-viewer-wrap">
+            <iframe
+              src="assets/brochure.pdf#toolbar=0&amp;navpanes=0&amp;scrollbar=0&amp;view=FitH"
+              title="Natural by Ridyham Butterfly Pea Flower Tea Brochure (View Only)"
+              class="brochure-frame"
+              loading="lazy"
+            ></iframe>
+            <div class="brochure-shield" aria-hidden="true"></div>
+          </div>
+
+          <div class="brochure-bar">
+            <div class="brochure-meta">
+              <strong>Butterfly Pea Flower Tea — Official Brochure</strong>
+              <span>View-only preview • Downloads &amp; toolbar disabled</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="openBrochureModalBtn">
+              <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 3h6v6m0-6-7 7M9 21H3v-6m0 6 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>View Fullscreen</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 5. DIRECT MESSAGE / ENQUIRY SECTION -->
     <section class="section enquiry-section" id="enquiry">
       <div class="container">
@@ -522,6 +561,27 @@
     </svg>
     <span class="floating-wa-label">Chat with us</span>
   </a>
+
+  <!-- View-Only Fullscreen Brochure Modal -->
+  <div class="brochure-modal hidden" id="brochureModal" role="dialog" aria-modal="true" aria-labelledby="brochureModalTitle">
+    <div class="brochure-modal-backdrop" id="brochureModalBackdrop"></div>
+    <div class="brochure-modal-dialog">
+      <div class="brochure-modal-head">
+        <div>
+          <strong id="brochureModalTitle">Butterfly Pea Flower Tea — Brochure</strong>
+          <small>View Only</small>
+        </div>
+        <button type="button" class="brochure-close-btn" id="closeBrochureModalBtn" aria-label="Close brochure preview">&times;</button>
+      </div>
+      <div class="brochure-modal-body">
+        <iframe
+          id="brochureModalFrame"
+          data-src="assets/brochure.pdf#toolbar=0&amp;navpanes=0&amp;scrollbar=0&amp;view=FitH"
+          title="Fullscreen view-only Butterfly Pea Flower Tea brochure"
+        ></iframe>
+      </div>
+    </div>
+  </div>
 
   <script src="config-loader.js"></script>
   <script src="script.js"></script>
