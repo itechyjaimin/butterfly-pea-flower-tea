@@ -74,7 +74,7 @@
     const waMsg = safeText(cfg.whatsappMessage, 240);
     if (waDigits) {
       const waHref = `https://wa.me/${waDigits}?text=${encodeURIComponent(waMsg || "Hi, I would like to enquire about Butterfly Pea Flower Tea.")}`;
-      document.querySelectorAll('a[href^="https://wa.me/"]').forEach((link) => {
+      document.querySelectorAll('a[href^="https://wa.me/"]:not(.price-chip)').forEach((link) => {
         link.href = waHref;
       });
       setText(".contact-icon.wa + span strong", cfg.whatsappDisplay || `+${waDigits}`, 30);
