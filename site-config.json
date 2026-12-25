@@ -25,30 +25,6 @@
   "showBenefits": true,
   "showBrew": true,
   "showSpecs": true,
-  "showReviews": true,
   "showEnquiry": true,
-  "showFloatingWa": true,
-  "reviewsKicker": "Customer Love",
-  "reviewsTitle": "What Tea Lovers Say",
-  "reviewsDesc": "Replace these sample cards with your verified customer reviews inside Master Studio.",
-  "reviews": [
-    {
-      "name": "Sample Customer 1",
-      "location": "Verified Buyer (Edit in Master)",
-      "rating": 5,
-      "text": "Soothing floral aroma and such a vibrant blue infusion. Add your real customer feedback right from Master Studio."
-    },
-    {
-      "name": "Sample Customer 2",
-      "location": "Verified Buyer (Edit in Master)",
-      "rating": 5,
-      "text": "Love the plastic-free 100g pouch and delicate taste in the evening. Customize or delete this review anytime."
-    },
-    {
-      "name": "Sample Customer 3",
-      "location": "Verified Buyer (Edit in Master)",
-      "rating": 5,
-      "text": "Pure single-ingredient herbal tea with zero artificial colour. Paste your first WhatsApp review here."
-    }
-  ]
+  "showFloatingWa": true
 }

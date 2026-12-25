@@ -1252,87 +1252,6 @@ button {
 }
 
 /* ==========================================================
-   4.5 Customer Reviews Section
-   ========================================================== */
-.reviews-section {
-  background: linear-gradient(180deg, rgba(230, 228, 242, 0.28) 0%, rgba(255, 255, 255, 0) 100%);
-}
-
-.reviews-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.35rem;
-  perspective: 1100px;
-}
-
-.review-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1.15rem;
-  padding: 1.7rem 1.6rem;
-  border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid var(--border-soft);
-  box-shadow: var(--shadow-soft);
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
-}
-
-.review-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(45, 58, 140, 0.28);
-  box-shadow: var(--shadow-card);
-}
-
-.review-stars {
-  font-size: 1.05rem;
-  letter-spacing: 0.12em;
-  color: #D49B2A;
-}
-
-.review-quote {
-  margin: 0;
-  font-size: 0.95rem;
-  color: var(--ink);
-  line-height: 1.65;
-  flex: 1;
-}
-
-.review-author {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding-top: 0.85rem;
-  border-top: 1px solid rgba(45, 58, 140, 0.1);
-}
-
-.review-avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(140deg, var(--royal), #4C5BB0);
-  color: var(--white);
-  font-weight: 700;
-  font-size: 0.95rem;
-  flex-shrink: 0;
-}
-
-.review-author strong {
-  display: block;
-  font-size: 0.95rem;
-  color: var(--royal);
-  line-height: 1.25;
-}
-
-.review-author small {
-  display: block;
-  font-size: 0.78rem;
-  color: var(--ink-muted);
-}
-
-/* ==========================================================
    5. Enquiry / Direct Message Section
    ========================================================== */
 .enquiry-section {
@@ -1662,8 +1581,7 @@ button {
     margin-inline: auto;
   }
 
-  .benefits-grid,
-  .reviews-grid {
+  .benefits-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -1722,8 +1640,7 @@ button {
     display: none;
   }
 
-  .benefits-grid,
-  .reviews-grid {
+  .benefits-grid {
     grid-template-columns: 1fr;
   }
 

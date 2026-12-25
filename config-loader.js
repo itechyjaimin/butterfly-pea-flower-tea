@@ -137,65 +137,8 @@
     toggleDisplay("#benefits", cfg.showBenefits);
     toggleDisplay("#brew", cfg.showBrew);
     toggleDisplay("#specs", cfg.showSpecs);
-    toggleDisplay("#reviews", cfg.showReviews);
     toggleDisplay("#enquiry", cfg.showEnquiry);
     toggleDisplay(".floating-wa", cfg.showFloatingWa);
-
-    // Reviews section copy & dynamic cards
-    setText("#reviewsKicker", cfg.reviewsKicker, 60);
-    setText("#reviewsTitle", cfg.reviewsTitle, 100);
-    setText("#reviewsDesc", cfg.reviewsDesc, 220);
-
-    const reviewsGrid = document.getElementById("reviewsGrid");
-    if (reviewsGrid && Array.isArray(cfg.reviews)) {
-      reviewsGrid.textContent = "";
-      cfg.reviews.slice(0, 20).forEach((item, idx) => {
-        const text = safeText(item && item.text, 320);
-        if (!text) return;
-        const name = safeText(item && item.name, 60) || "Customer";
-        const location = safeText(item && item.location, 60);
-        const parsedRating = Number.parseInt(item && item.rating, 10);
-        const rating = Number.isFinite(parsedRating) ? Math.min(5, Math.max(1, parsedRating)) : 5;
-
-        const card = document.createElement("article");
-        card.className = "review-card reveal-tilt is-visible";
-        card.style.setProperty("--delay", `${(idx % 3) * 70}ms`);
-
-        const stars = document.createElement("div");
-        stars.className = "review-stars";
-        stars.setAttribute("aria-label", `${rating} out of 5 stars`);
-        stars.textContent = `${"★".repeat(rating)}${"☆".repeat(5 - rating)}`;
-
-        const quote = document.createElement("p");
-        quote.className = "review-quote";
-        quote.textContent = `“${text}”`;
-
-        const author = document.createElement("div");
-        author.className = "review-author";
-
-        const avatar = document.createElement("span");
-        avatar.className = "review-avatar";
-        avatar.setAttribute("aria-hidden", "true");
-        avatar.textContent = name.charAt(0).toUpperCase();
-
-        const meta = document.createElement("div");
-        const strong = document.createElement("strong");
-        strong.textContent = name;
-        meta.appendChild(strong);
-        if (location) {
-          const small = document.createElement("small");
-          small.textContent = location;
-          meta.appendChild(small);
-        }
-
-        author.appendChild(avatar);
-        author.appendChild(meta);
-        card.appendChild(stars);
-        card.appendChild(quote);
-        card.appendChild(author);
-        reviewsGrid.appendChild(card);
-      });
-    }
   }
 
   function loadLocalOverride() {

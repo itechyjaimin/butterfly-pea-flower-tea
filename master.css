@@ -441,52 +441,6 @@ h1 {
   font-size: 0.86rem;
 }
 
-.reviews-editor-list {
-  display: grid;
-  gap: 0.75rem;
-}
-
-.review-editor-card {
-  padding: 0.85rem;
-  border-radius: 12px;
-  background: var(--lavender-mist);
-  border: 1px solid var(--border);
-}
-
-.review-editor-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 0.55rem;
-  color: var(--royal);
-  font-size: 0.82rem;
-}
-
-.review-editor-card select {
-  width: 100%;
-  padding: 0.58rem 0.7rem;
-  border-radius: 10px;
-  border: 1.5px solid rgba(45, 58, 140, 0.2);
-  background: var(--white);
-  font-family: inherit;
-  font-size: 0.86rem;
-  color: var(--ink);
-}
-
-.review-editor-card .field {
-  margin-bottom: 0.55rem;
-}
-
-.review-editor-card .field:last-child {
-  margin-bottom: 0;
-}
-
-.review-editor-card .field input,
-.review-editor-card .field textarea {
-  background: var(--white);
-}
-
 /* Form Controls */
 .field {
   display: flex;

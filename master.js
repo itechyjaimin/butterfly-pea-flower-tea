@@ -43,32 +43,8 @@
     showBenefits: true,
     showBrew: true,
     showSpecs: true,
-    showReviews: true,
     showEnquiry: true,
-    showFloatingWa: true,
-    reviewsKicker: "Customer Love",
-    reviewsTitle: "What Tea Lovers Say",
-    reviewsDesc: "Replace these sample cards with your verified customer reviews inside Master Studio.",
-    reviews: [
-      {
-        name: "Sample Customer 1",
-        location: "Verified Buyer (Edit in Master)",
-        rating: 5,
-        text: "Soothing floral aroma and such a vibrant blue infusion. Add your real customer feedback right from Master Studio."
-      },
-      {
-        name: "Sample Customer 2",
-        location: "Verified Buyer (Edit in Master)",
-        rating: 5,
-        text: "Love the plastic-free 100g pouch and delicate taste in the evening. Customize or delete this review anytime."
-      },
-      {
-        name: "Sample Customer 3",
-        location: "Verified Buyer (Edit in Master)",
-        rating: 5,
-        text: "Pure single-ingredient herbal tea with zero artificial colour. Paste your first WhatsApp review here."
-      }
-    ]
+    showFloatingWa: true
   };
 
   let baseConfig = { ...DEFAULT_CONFIG };
@@ -92,8 +68,6 @@
   const resetBtn = document.getElementById("resetBtn");
   const refreshPreviewBtn = document.getElementById("refreshPreviewBtn");
   const adminTokenInput = document.getElementById("adminTokenInput");
-  const reviewsEditorList = document.getElementById("reviewsEditorList");
-  const addReviewBtn = document.getElementById("addReviewBtn");
   const enquiryList = document.getElementById("enquiryList");
   const enquiryCountBadge = document.getElementById("enquiryCountBadge");
   const refreshEnquiriesBtn = document.getElementById("refreshEnquiriesBtn");
@@ -184,137 +158,6 @@
     customizerForm.querySelectorAll("[data-hex-for]").forEach((hexInput) => {
       const key = hexInput.dataset.hexFor;
       hexInput.value = cfg[key] ?? "";
-    });
-    renderReviewsEditor();
-  }
-
-  function renderReviewsEditor() {
-    if (!reviewsEditorList) return;
-    if (!Array.isArray(draftConfig.reviews)) draftConfig.reviews = [];
-    reviewsEditorList.textContent = "";
-
-    if (draftConfig.reviews.length === 0) {
-      const empty = document.createElement("div");
-      empty.className = "enquiry-empty";
-      empty.textContent = "No reviews yet. Click '+ Add Review' to add your first customer review.";
-      reviewsEditorList.appendChild(empty);
-      return;
-    }
-
-    draftConfig.reviews.forEach((item, index) => {
-      const card = document.createElement("div");
-      card.className = "review-editor-card";
-
-      const head = document.createElement("div");
-      head.className = "review-editor-head";
-      const label = document.createElement("strong");
-      label.textContent = `Review #${index + 1}`;
-      const delBtn = document.createElement("button");
-      delBtn.type = "button";
-      delBtn.className = "dev-btn dev-btn-danger";
-      delBtn.textContent = "Delete";
-      delBtn.addEventListener("click", () => {
-        draftConfig.reviews.splice(index, 1);
-        renderReviewsEditor();
-        pushLivePreview();
-      });
-      head.appendChild(label);
-      head.appendChild(delBtn);
-      card.appendChild(head);
-
-      const row = document.createElement("div");
-      row.className = "two-col";
-
-      const nameField = document.createElement("label");
-      nameField.className = "field";
-      const nameSpan = document.createElement("span");
-      nameSpan.textContent = "Name";
-      const nameInput = document.createElement("input");
-      nameInput.type = "text";
-      nameInput.maxLength = 60;
-      nameInput.value = item.name || "";
-      nameInput.addEventListener("input", () => {
-        draftConfig.reviews[index].name = nameInput.value;
-        pushLivePreview();
-      });
-      nameField.appendChild(nameSpan);
-      nameField.appendChild(nameInput);
-
-      const ratingField = document.createElement("label");
-      ratingField.className = "field";
-      const ratingSpan = document.createElement("span");
-      ratingSpan.textContent = "Rating";
-      const ratingSelect = document.createElement("select");
-      [5, 4, 3, 2, 1].forEach((stars) => {
-        const opt = document.createElement("option");
-        opt.value = String(stars);
-        opt.textContent = `${"★".repeat(stars)} (${stars})`;
-        if ((Number(item.rating) || 5) === stars) opt.selected = true;
-        ratingSelect.appendChild(opt);
-      });
-      ratingSelect.addEventListener("change", () => {
-        draftConfig.reviews[index].rating = Number(ratingSelect.value);
-        pushLivePreview();
-      });
-      ratingField.appendChild(ratingSpan);
-      ratingField.appendChild(ratingSelect);
-
-      row.appendChild(nameField);
-      row.appendChild(ratingField);
-      card.appendChild(row);
-
-      const locField = document.createElement("label");
-      locField.className = "field";
-      const locSpan = document.createElement("span");
-      locSpan.textContent = "City / Label";
-      const locInput = document.createElement("input");
-      locInput.type = "text";
-      locInput.maxLength = 60;
-      locInput.value = item.location || "";
-      locInput.placeholder = "e.g. Mumbai • Verified Buyer";
-      locInput.addEventListener("input", () => {
-        draftConfig.reviews[index].location = locInput.value;
-        pushLivePreview();
-      });
-      locField.appendChild(locSpan);
-      locField.appendChild(locInput);
-      card.appendChild(locField);
-
-      const textField = document.createElement("label");
-      textField.className = "field";
-      const textSpan = document.createElement("span");
-      textSpan.textContent = "Review Text";
-      const textArea = document.createElement("textarea");
-      textArea.rows = 2;
-      textArea.maxLength = 320;
-      textArea.value = item.text || "";
-      textArea.addEventListener("input", () => {
-        draftConfig.reviews[index].text = textArea.value;
-        pushLivePreview();
-      });
-      textField.appendChild(textSpan);
-      textField.appendChild(textArea);
-      card.appendChild(textField);
-
-      reviewsEditorList.appendChild(card);
-    });
-  }
-
-  if (addReviewBtn) {
-    addReviewBtn.addEventListener("click", () => {
-      if (!Array.isArray(draftConfig.reviews)) draftConfig.reviews = [];
-      if (draftConfig.reviews.length >= 20) {
-        setStatus(studioStatus, "Maximum 20 reviews supported.", "error");
-        return;
-      }
-      draftConfig.reviews.push({
-        name: "New Customer",
-        location: "Verified Buyer",
-        rating: 5,
-        text: "Write the customer's review here."
-      });
-      renderReviewsEditor();
-      pushLivePreview();
     });
   }
 

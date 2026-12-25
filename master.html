@@ -88,9 +88,8 @@
             <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="brand">Branding &amp; Colors</button>
             <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="hero">Hero Copy</button>
             <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="contact">Contact &amp; Specs</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="reviews">Reviews</button>
             <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sections">Sections</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="enquiries">
+            <button type="button" class="tab-btn tab-btn-full" role="tab" aria-selected="false" data-tab="enquiries">
               Enquiries <span class="count-badge" id="enquiryCountBadge">0</span>
             </button>
           </div>
@@ -224,28 +223,6 @@
               </label>
             </div>
 
-            <!-- Tab 3.5: Customer Reviews Editor -->
-            <div class="tab-pane hidden" data-pane="reviews">
-              <label class="field">
-                <span>Section Kicker</span>
-                <input type="text" data-key="reviewsKicker" maxlength="60">
-              </label>
-              <label class="field">
-                <span>Section Heading</span>
-                <input type="text" data-key="reviewsTitle" maxlength="100">
-              </label>
-              <label class="field">
-                <span>Section Subtitle</span>
-                <textarea rows="2" data-key="reviewsDesc" maxlength="220"></textarea>
-              </label>
-
-              <div class="enquiry-toolbar" style="margin-top: 0.9rem;">
-                <strong>Review Cards</strong>
-                <button type="button" class="dev-btn" id="addReviewBtn">+ Add Review</button>
-              </div>
-              <div class="reviews-editor-list" id="reviewsEditorList"></div>
-            </div>
-
             <!-- Tab 4: Section Visibility -->
             <div class="tab-pane hidden" data-pane="sections">
               <p class="muted">Toggle which sections appear on the single-page landing site.</p>
@@ -260,10 +237,6 @@
               <label class="switch-row">
                 <span>Product Info &amp; Nutrition Specs</span>
                 <input type="checkbox" data-key="showSpecs">
-              </label>
-              <label class="switch-row">
-                <span>Customer Reviews</span>
-                <input type="checkbox" data-key="showReviews">
               </label>
               <label class="switch-row">
                 <span>Direct Message / Enquiry Form</span>
