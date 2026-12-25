@@ -12,3 +12,4 @@ desktop.ini
 *.tmp
 node_modules/
 dist/
+.wrangler/

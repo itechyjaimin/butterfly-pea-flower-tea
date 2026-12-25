@@ -420,19 +420,21 @@
 
         <div class="brochure-card reveal-tilt">
           <div class="brochure-viewer-wrap">
-            <iframe
-              src="assets/brochure.pdf#toolbar=0&amp;navpanes=0&amp;scrollbar=0&amp;view=FitH"
-              title="Natural by Ridyham Butterfly Pea Flower Tea Brochure (View Only)"
+            <img
+              src="assets/brochure.webp"
+              alt="Natural by Ridyham Butterfly Pea Flower Tea Official Brochure showing 100g, 200g, 500g packs, tea bags, benefits, brewing steps, and contact details"
               class="brochure-frame"
               loading="lazy"
-            ></iframe>
+              decoding="async"
+              draggable="false"
+            >
             <div class="brochure-shield" aria-hidden="true"></div>
           </div>
 
           <div class="brochure-bar">
             <div class="brochure-meta">
               <strong>Butterfly Pea Flower Tea — Official Brochure</strong>
-              <span>View-only preview • Downloads &amp; toolbar disabled</span>
+              <span>View-only preview • Click to open fullscreen</span>
             </div>
             <button type="button" class="btn btn-primary btn-sm" id="openBrochureModalBtn">
               <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true">
@@ -574,11 +576,14 @@
         <button type="button" class="brochure-close-btn" id="closeBrochureModalBtn" aria-label="Close brochure preview">&times;</button>
       </div>
       <div class="brochure-modal-body">
-        <iframe
-          id="brochureModalFrame"
-          data-src="assets/brochure.pdf#toolbar=0&amp;navpanes=0&amp;scrollbar=0&amp;view=FitH"
-          title="Fullscreen view-only Butterfly Pea Flower Tea brochure"
-        ></iframe>
+        <div class="brochure-modal-stage">
+          <img
+            id="brochureModalImg"
+            src="assets/brochure.webp"
+            alt="Fullscreen view-only Butterfly Pea Flower Tea brochure"
+            draggable="false"
+          >
+        </div>
       </div>
     </div>
   </div>

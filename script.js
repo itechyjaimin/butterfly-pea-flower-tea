@@ -390,7 +390,6 @@
      7. View-Only Brochure Fullscreen Modal
   ---------------------------------------------------------- */
   const brochureModal = document.getElementById("brochureModal");
-  const brochureModalFrame = document.getElementById("brochureModalFrame");
   const openBrochureModalBtn = document.getElementById("openBrochureModalBtn");
   const closeBrochureModalBtn = document.getElementById("closeBrochureModalBtn");
   const brochureModalBackdrop = document.getElementById("brochureModalBackdrop");
@@ -398,9 +397,6 @@
 
   const openBrochure = () => {
     if (!brochureModal) return;
-    if (brochureModalFrame && !brochureModalFrame.getAttribute("src")) {
-      brochureModalFrame.setAttribute("src", brochureModalFrame.dataset.src || "assets/brochure.pdf#toolbar=0&navpanes=0&scrollbar=0&view=FitH");
-    }
     brochureModal.classList.remove("hidden");
     document.body.style.overflow = "hidden";
     if (closeBrochureModalBtn) closeBrochureModalBtn.focus();

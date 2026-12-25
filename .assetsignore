@@ -1,7 +1,9 @@
 .git
 .gitignore
+.wrangler
 README.md
 wrangler.jsonc
 src
 functions
 insta-story
+assets/brochure.pdf
