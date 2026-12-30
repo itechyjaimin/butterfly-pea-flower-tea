@@ -202,7 +202,7 @@
     {
       label: "Step 3 of 5",
       title: "Add Dried Flowers",
-      detail: "Place 1 to 2 grams of dried Butterfly Pea flowers into the cup and pour 120ml of hot water or milk over them.",
+      detail: "Place 1 to 2 grams of dried Butterfly Pea flowers into the cup and pour 120ml of hot water over them.",
       height: "60%",
       color: "linear-gradient(180deg, rgba(112, 128, 212, 0.85), rgba(76, 92, 184, 0.92))"
     },

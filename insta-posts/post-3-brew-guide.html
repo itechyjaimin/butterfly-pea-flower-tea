@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Post 3 — How to Brew in 5 Steps</title>
+  <style>
+    @font-face { font-family: "Argentum Sans"; src: url("../assets/fonts/ArgentumSans-VF.ttf") format("truetype"); font-weight: 100 900; }
+    @font-face { font-family: "Lullabies Text"; src: url("../assets/fonts/LullabiesText.ttf") format("truetype"); font-weight: 400 700; }
+    @font-face { font-family: "Blandford Free"; src: url("../assets/fonts/BlandfordFree.ttf") format("truetype"); font-weight: 400 700; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px; height: 1350px; overflow: hidden;
+      font-family: "Argentum Sans", system-ui, sans-serif;
+      color: #1F2430;
+      background:
+        radial-gradient(circle at 16% 14%, rgba(230,228,242,0.95) 0%, transparent 48%),
+        radial-gradient(circle at 86% 88%, rgba(164,158,219,0.34) 0%, transparent 50%),
+        #FFFFFF;
+    }
+    .canvas {
+      position: relative; width: 1080px; height: 1350px;
+      padding: 72px 76px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .top-row {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 14px;
+      font-family: "Lullabies Text", sans-serif; font-size: 24px; color: #2D3A8C; font-weight: 700;
+    }
+    .brand img { width: 46px; height: 46px; object-fit: contain; }
+    .save-pill {
+      padding: 10px 24px; border-radius: 999px;
+      background: #2D3A8C; color: #FFFFFF;
+      font-size: 19px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .head { text-align: center; }
+    .organic {
+      font-family: "Blandford Free", "Lullabies Text", sans-serif;
+      font-size: 42px; color: #8B4A32;
+    }
+    h1 {
+      font-family: "Lullabies Text", sans-serif;
+      font-size: 74px; line-height: 1.06; color: #2D3A8C;
+    }
+
+    .steps {
+      display: flex; flex-direction: column; gap: 18px;
+      position: relative;
+    }
+    .step {
+      display: flex; align-items: center; gap: 26px;
+      padding: 22px 28px; border-radius: 24px;
+      background: rgba(255,255,255,0.94);
+      border: 1.5px solid rgba(45,58,140,0.14);
+      box-shadow: 0 14px 30px -20px rgba(45,58,140,0.26);
+    }
+    .num {
+      width: 62px; height: 62px; border-radius: 50%; flex-shrink: 0;
+      display: grid; place-items: center;
+      font-size: 28px; font-weight: 800; color: #FFFFFF;
+    }
+    .n1 { background: #7D8AD4; }
+    .n2 { background: #6473C4; }
+    .n3 { background: #4C5BB0; }
+    .n4 { background: #38469D; }
+    .n5 { background: #232E76; }
+
+    .step strong { display: block; font-size: 27px; color: #2D3A8C; margin-bottom: 3px; }
+    .step span { display: block; font-size: 22px; color: #4E5568; line-height: 1.38; }
+
+    .specs-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+    }
+    .spec {
+      padding: 20px; border-radius: 22px; text-align: center;
+      background: linear-gradient(135deg, #2D3A8C, #1E2868); color: #FFFFFF;
+    }
+    .spec strong { display: block; font-size: 32px; }
+    .spec small { font-size: 19px; color: #E6E4F2; }
+
+    .foot {
+      text-align: center; font-size: 23px; font-weight: 600; color: #2D3A8C;
+    }
+    .foot span { color: #4E5568; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="top-row">
+      <div class="brand">
+        <img src="../assets/logo.webp" alt="">
+        <span>NATURAL BY RIDYHAM</span>
+      </div>
+      <div class="save-pill">Brew Guide</div>
+    </div>
+
+    <div class="head">
+      <div class="organic">five-step ritual</div>
+      <h1>How to Brew the<br>Perfect Blue Cup</h1>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="num n1">1</div>
+        <div><strong>Boil Fresh Water</strong><span>Bring freshly drawn water to a boil in a kettle.</span></div>
+      </div>
+      <div class="step">
+        <div class="num n2">2</div>
+        <div><strong>Warm Your Cup</strong><span>Pour hot water into your teacup or mug.</span></div>
+      </div>
+      <div class="step">
+        <div class="num n3">3</div>
+        <div><strong>Add Dried Flowers</strong><span>Place 1–2g flowers and pour 120ml hot water.</span></div>
+      </div>
+      <div class="step">
+        <div class="num n4">4</div>
+        <div><strong>Steep 5–6 Minutes</strong><span>Watch it transform into vibrant royal blue.</span></div>
+      </div>
+      <div class="step">
+        <div class="num n5">5</div>
+        <div><strong>Strain &amp; Enjoy</strong><span>Gently squeeze flowers if desired — morning or night.</span></div>
+      </div>
+    </div>
+
+    <div class="specs-strip">
+      <div class="spec"><strong>1–2 g</strong><small>Dried Flowers</small></div>
+      <div class="spec"><strong>120 ml</strong><small>Hot Water</small></div>
+      <div class="spec"><strong>5–6 min</strong><small>Steep Time</small></div>
+    </div>
+
+    <div class="foot">@naturalbyridyham <span>• Save this guide for your next cup</span></div>
+  </div>
+</body>
+</html>
