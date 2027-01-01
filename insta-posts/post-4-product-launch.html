@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Post 4 — Product Introduction: Butterfly Pea Flower Tea</title>
+  <style>
+    @font-face { font-family: "Argentum Sans"; src: url("../assets/fonts/ArgentumSans-VF.ttf") format("truetype"); font-weight: 100 900; }
+    @font-face { font-family: "Lullabies Text"; src: url("../assets/fonts/LullabiesText.ttf") format("truetype"); font-weight: 400 700; }
+    @font-face { font-family: "Blandford Free"; src: url("../assets/fonts/BlandfordFree.ttf") format("truetype"); font-weight: 400 700; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px; height: 1350px; overflow: hidden;
+      font-family: "Argentum Sans", system-ui, sans-serif;
+      color: #1F2430;
+      background:
+        radial-gradient(circle at 20% 14%, rgba(230,228,242,0.98) 0%, transparent 48%),
+        radial-gradient(circle at 86% 42%, rgba(182,176,226,0.45) 0%, transparent 46%),
+        radial-gradient(circle at 50% 94%, rgba(45,58,140,0.18) 0%, transparent 45%),
+        #FFFFFF;
+    }
+    .canvas {
+      position: relative; width: 1080px; height: 1350px;
+      padding: 68px 72px;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      text-align: center;
+    }
+    .top-row {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 14px;
+      font-family: "Lullabies Text", sans-serif; font-size: 24px; color: #2D3A8C; font-weight: 700;
+    }
+    .brand img { width: 46px; height: 46px; object-fit: contain; }
+    .launch-pill {
+      padding: 10px 24px; border-radius: 999px;
+      background: #8B4A32; color: #FFFFFF;
+      font-size: 18px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+
+    .head .organic {
+      font-family: "Blandford Free", "Lullabies Text", sans-serif;
+      font-size: 40px; color: #8B4A32;
+    }
+    h1 {
+      font-family: "Lullabies Text", sans-serif;
+      font-size: 72px; line-height: 1.06; color: #2D3A8C;
+    }
+    .sub { font-size: 24px; color: #4856A8; font-weight: 600; margin-top: 8px; }
+
+    .stage {
+      position: relative; width: 100%; height: 590px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .halo {
+      position: absolute; width: 570px; height: 570px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(230,228,242,0.95) 0%, rgba(230,228,242,0.3) 60%, transparent 76%);
+    }
+    .ring {
+      position: absolute; width: 620px; height: 620px; border-radius: 50%;
+      border: 2px dashed rgba(45,58,140,0.2);
+    }
+    .pouch {
+      position: relative; z-index: 2; width: 420px; height: 560px;
+      border-radius: 36px; overflow: hidden;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 38px 80px -24px rgba(45,58,140,0.42);
+      transform: perspective(1200px) rotateY(-5deg) rotateZ(-1deg);
+    }
+    .pouch img { width: 100%; height: 100%; object-fit: cover; }
+
+    .tag {
+      position: absolute; z-index: 3;
+      padding: 14px 22px; border-radius: 999px;
+      font-size: 21px; font-weight: 700;
+      box-shadow: 0 14px 32px -14px rgba(45,58,140,0.32);
+    }
+    .t1 { top: 96px; left: 26px; background: #FFFFFF; color: #2D3A8C; border: 1.5px solid rgba(45,58,140,0.16); transform: rotate(-4deg); }
+    .t2 { top: 215px; right: 12px; background: #2D3A8C; color: #FFFFFF; transform: rotate(3.5deg); }
+    .t3 { bottom: 72px; left: 22px; background: #FFFFFF; color: #2D3A8C; border: 1.5px solid rgba(45,58,140,0.16); transform: rotate(2deg); }
+
+    .pricing {
+      width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    }
+    .price-box {
+      padding: 18px 10px; border-radius: 22px;
+      background: #FFFFFF; border: 1.5px solid rgba(45,58,140,0.18);
+      box-shadow: 0 14px 30px -20px rgba(45,58,140,0.28);
+    }
+    .price-box small { display: block; font-size: 18px; color: #4E5568; font-weight: 700; }
+    .price-box strong { display: block; font-size: 30px; color: #2D3A8C; margin-top: 2px; }
+    .price-box.teabag {
+      background: linear-gradient(135deg, #2D3A8C, #1E2868); border-color: transparent;
+    }
+    .price-box.teabag strong { color: #FFFFFF; font-size: 24px; }
+    .price-box.teabag small { color: #E6E4F2; font-size: 16px; margin-top: 4px; }
+
+    .cta {
+      width: 100%; padding: 26px 34px; border-radius: 30px;
+      background: linear-gradient(135deg, #2D3A8C, #1E2868); color: #FFFFFF;
+      box-shadow: 0 24px 50px -22px rgba(45,58,140,0.62);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .cta-left { text-align: left; }
+    .cta-left strong { display: block; font-family: "Lullabies Text", sans-serif; font-size: 32px; }
+    .cta-left span { font-size: 20px; color: #E6E4F2; }
+    .cta-right {
+      padding: 12px 24px; border-radius: 999px;
+      background: rgba(255,255,255,0.16); border: 1.5px solid rgba(255,255,255,0.28);
+      font-size: 21px; font-weight: 700; white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="top-row">
+      <div class="brand">
+        <img src="../assets/logo.webp" alt="">
+        <span>NATURAL BY RIDYHAM</span>
+      </div>
+      <div class="launch-pill">Now Launching</div>
+    </div>
+
+    <div class="head">
+      <div class="organic">certified organic</div>
+      <h1>Butterfly Pea Flower Tea</h1>
+      <p class="sub">Soothing Aroma &amp; Delicate Taste • 100% Pure</p>
+    </div>
+
+    <div class="stage">
+      <div class="halo"></div>
+      <div class="ring"></div>
+      <div class="tag t1">100% Natural</div>
+      <div class="tag t2">Morning or Night</div>
+      <div class="tag t3">FSSAI Certified</div>
+      <div class="pouch">
+        <img src="../assets/front-mockup.webp" alt="Butterfly Pea Flower Tea">
+      </div>
+    </div>
+
+    <div class="pricing">
+      <div class="price-box"><small>100G</small><strong>₹399</strong></div>
+      <div class="price-box"><small>200G</small><strong>₹799</strong></div>
+      <div class="price-box"><small>500G</small><strong>₹1,899</strong></div>
+      <div class="price-box teabag"><strong>Tea Bags</strong><small>Also Available</small></div>
+    </div>
+
+    <div class="cta">
+      <div class="cta-left">
+        <strong>DM or Tap Link in Bio</strong>
+        <span>Ridyham Global Solutions • FSSAI: 10725994000111</span>
+      </div>
+      <div class="cta-right">+91 98985 83789</div>
+    </div>
+  </div>
+</body>
+</html>

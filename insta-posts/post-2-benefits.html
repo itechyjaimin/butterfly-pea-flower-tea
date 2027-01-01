@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Post 2 — 4 Reasons to Drink Blue Tea</title>
+  <style>
+    @font-face { font-family: "Argentum Sans"; src: url("../assets/fonts/ArgentumSans-VF.ttf") format("truetype"); font-weight: 100 900; }
+    @font-face { font-family: "Lullabies Text"; src: url("../assets/fonts/LullabiesText.ttf") format("truetype"); font-weight: 400 700; }
+    @font-face { font-family: "Blandford Free"; src: url("../assets/fonts/BlandfordFree.ttf") format("truetype"); font-weight: 400 700; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px; height: 1350px; overflow: hidden;
+      font-family: "Argentum Sans", system-ui, sans-serif;
+      color: #1F2430;
+      background:
+        radial-gradient(circle at 85% 12%, rgba(230,228,242,0.95) 0%, transparent 46%),
+        radial-gradient(circle at 12% 86%, rgba(45,58,140,0.16) 0%, transparent 48%),
+        #FFFFFF;
+    }
+    .canvas {
+      position: relative; width: 1080px; height: 1350px;
+      padding: 76px 76px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .top-row {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 14px;
+      font-family: "Lullabies Text", sans-serif; font-size: 24px; color: #2D3A8C; font-weight: 700;
+    }
+    .brand img { width: 46px; height: 46px; object-fit: contain; }
+    .save-pill {
+      padding: 10px 24px; border-radius: 999px;
+      background: #E6E4F2; color: #2D3A8C;
+      font-size: 19px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+
+    .head { text-align: center; margin-top: 8px; }
+    .organic {
+      font-family: "Blandford Free", "Lullabies Text", sans-serif;
+      font-size: 42px; color: #8B4A32;
+    }
+    h1 {
+      font-family: "Lullabies Text", sans-serif;
+      font-size: 74px; line-height: 1.08; color: #2D3A8C; margin-top: 4px;
+    }
+    .sub {
+      margin-top: 12px; font-size: 26px; color: #4E5568; font-weight: 500;
+    }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px;
+      margin: 10px 0;
+    }
+    .card {
+      padding: 36px 32px; border-radius: 30px;
+      background: rgba(255,255,255,0.96);
+      border: 1.5px solid rgba(45,58,140,0.14);
+      box-shadow: 0 22px 48px -26px rgba(45,58,140,0.28);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .card-dark {
+      background: linear-gradient(145deg, #2D3A8C, #1E2868);
+      color: #FFFFFF; border-color: transparent;
+    }
+    .num {
+      width: 60px; height: 60px; border-radius: 18px;
+      display: grid; place-items: center;
+      background: #E6E4F2; color: #2D3A8C;
+      font-size: 28px; font-weight: 800;
+    }
+    .card-dark .num {
+      background: rgba(255,255,255,0.18); color: #FFFFFF;
+    }
+    .card h2 {
+      font-size: 32px; line-height: 1.18; color: #2D3A8C;
+    }
+    .card-dark h2 { color: #FFFFFF; }
+    .card p {
+      font-size: 23px; line-height: 1.48; color: #4E5568;
+    }
+    .card-dark p { color: #E6E4F2; }
+
+    .cta {
+      padding: 26px 36px; border-radius: 28px;
+      background: #F3F2FA; border: 1.5px solid rgba(45,58,140,0.18);
+      display: flex; align-items: center; justify-content: space-between;
+      color: #2D3A8C; font-size: 24px; font-weight: 700;
+    }
+    .cta span { font-weight: 500; color: #4E5568; font-size: 22px; }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="top-row">
+      <div class="brand">
+        <img src="../assets/logo.webp" alt="">
+        <span>NATURAL BY RIDYHAM</span>
+      </div>
+      <div class="save-pill">Save This Post</div>
+    </div>
+
+    <div class="head">
+      <div class="organic">wellness guide</div>
+      <h1>4 Reasons Everyone Loves<br>Butterfly Pea Tea</h1>
+      <p class="sub">100% pure single-ingredient herbal infusion</p>
+    </div>
+
+    <div class="grid">
+      <article class="card card-dark">
+        <div class="num">01</div>
+        <h2>Reduces Stress &amp; Anxiety</h2>
+        <p>Naturally anxiolytic — supports the nervous system, helping ease anxiety &amp; sleepless nights.</p>
+      </article>
+
+      <article class="card">
+        <div class="num">02</div>
+        <h2>Anti-Ageing &amp; Glow</h2>
+        <p>Nourishes healthy hair and radiant skin as a gentle morning or evening beauty ritual.</p>
+      </article>
+
+      <article class="card">
+        <div class="num">03</div>
+        <h2>Boosts Brain Activity</h2>
+        <p>Naturally calming while gently supporting clarity, focus, and mindful productivity.</p>
+      </article>
+
+      <article class="card card-dark">
+        <div class="num">04</div>
+        <h2>Royal Blue Colorant</h2>
+        <p>Vivid natural blue hue with a soothing, delicate taste — zero artificial colours or dyes.</p>
+      </article>
+    </div>
+
+    <div class="cta">
+      <strong>@naturalbyridyham</strong>
+      <span>Share with a tea lover • Ridyham Global Solutions</span>
+    </div>
+  </div>
+</body>
+</html>
