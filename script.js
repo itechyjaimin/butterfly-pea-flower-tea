@@ -188,7 +188,7 @@
     {
       label: "Step 1 of 5",
       title: "Boil Fresh Water",
-      detail: "Bring freshly drawn water to a gentle rolling boil in a kettle for the cleanest herbal aroma.",
+      detail: "Bring freshly drawn water to a gentle rolling boil in a kettle for the cleanest herbal\u00A0aroma.",
       height: "18%",
       color: "linear-gradient(180deg, rgba(214, 224, 248, 0.7), rgba(185, 200, 242, 0.85))"
     },
